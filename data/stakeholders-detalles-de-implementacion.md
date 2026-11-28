@@ -1,3 +1,9 @@
+---
+title: "Deja de contarle a tus stakeholders cómo lo implementaste"
+excerpt: "Qué aprendí haciendo pitches y por qué explicar lo que cambió para el negocio es parte de hacer bien el trabajo técnico."
+date: "2026-11-28T00:00:00.000Z"
+---
+
 # Deja de contarle a tus stakeholders cómo lo implementaste
 
 ## Decir mucho sin decir nada
@@ -16,7 +22,7 @@ En el Startup Weekend en el que participé me recomendaron usar la [regla 10/20/
 
 En programación tenemos un concepto que mucha gente referencia: [*Domain-Driven Design*, de Eric Evans](https://www.domainlanguage.com/ddd/reference/). Y, aunque lo citamos mucho, no siempre parece que lo pongamos en práctica. Una de sus ideas es el *lenguaje ubicuo*: que quienes construyen el software y quienes conocen el negocio usen las mismas palabras para hablar de cómo funciona ese negocio. Lo valioso no es que todas las palabras sean sencillas. Es que signifiquen lo mismo para las dos partes.
 
-![Dos personas usan «pagado» para referirse a una autorización y a dinero recibido. En el pizarrón, distinguen ambos términos.](assets/stakeholders-shapeup/lenguaje-compartido.png)
+![Dos personas usan «pagado» para referirse a una autorización y a dinero recibido. En el pizarrón, distinguen ambos términos.](/images/stakeholders-detalles-de-implementacion/lenguaje-compartido.png)
 
 En tecnología hacemos mucho esto de hablar con abstracciones. Para explicar algo, a veces basta una analogía. Pienso en los divulgadores científicos y en el gato de Schrödinger. Podemos seguir la historia del gato sin saber hacer las cuentas de la mecánica cuántica. El gato es parte de un experimento mental: no es una descripción literal de cómo funciona el mundo. Sirve para que alguien que no se dedica a la física pueda entrar a la conversación.
 
