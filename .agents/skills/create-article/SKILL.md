@@ -17,13 +17,17 @@ Ayuda a Jerome a desarrollar el artículo que quiere escribir. Lee `AGENTS.md`, 
 
 ## Preparar para el sitio
 
-Cuando Jerome pida agregar el artículo al sitio, revisa el formato de artículos vecinos y las instrucciones vigentes del repositorio. Los artículos públicos viven en `data/<slug>.md`, con `title`, `excerpt`, `date`, `cover.src` y `cover.alt`. Conserva un slug existente al editar. Usa una fecha real y una portada existente o expresamente elegida; verifica que la imagen exista y acredita su origen. No inventes una licencia o atribución.
+Cuando Jerome pida agregar el artículo al sitio, revisa el formato de artículos vecinos y las instrucciones vigentes del repositorio. Los artículos públicos viven en `data/<slug>.md`, con `title`, `excerpt`, `date`, `cover.src` y `cover.alt`. Conserva un slug existente al editar. Usa una fecha real y una portada que cumpla las convenciones de la sección siguiente. Comprueba que `cover.src` apunte a un archivo existente en `public/images/` y que `cover.alt` describa lo que se ve.
 
 Si pide que el artículo sea público como borrador, haz visible «Draft» en el título y al inicio. Preserva esa marca hasta que indique retirarla. Revisa los enlaces, el frontmatter, los textos alternativos y la representación Markdown; ejecuta la compilación del sitio si está disponible. Para cambios editoriales no agregues pruebas que repitan el contenido.
 
 ## Ilustraciones y publicación
 
-Prepara una **imagen de portada (header)** para cada artículo, separada de las ilustraciones dentro del texto. Elige una imagen que funcione en recorte horizontal y verifica que el sujeto se entienda en la cabecera y en la vista previa. Mantén el título como texto del artículo, no incrustado en la imagen. Para LinkedIn, coloca la portada en el campo de cabecera y conserva las ilustraciones del cuerpo en su sección correspondiente.
+Prepara una **imagen de portada (header)** para cada artículo. Antes de elegirla, revisa dos publicaciones anteriores en `data/` y, si el destino es LinkedIn, sus artículos nativos publicados. Sigue el patrón editorial: una imagen externa relacionada con el tema, no una ilustración del cuerpo reciclada ni una imagen generada, salvo pedido explícito de Jerome.
+
+Busca primero una imagen con licencia Creative Commons apta para el uso previsto o en [Frutiger Aero Archive](https://frutigeraeroarchive.org/) cuando encaje con el artículo. Que una imagen esté archivada no implica permiso: comprueba la licencia o autorización del titular para el destino y el recorte, y descarta las opciones con derechos sin aclarar. Acredita autor, enlace a la fuente, licencia y cambios en un lugar visible; el texto alternativo describe la imagen y no sustituye el crédito.
+
+Elige una imagen que funcione en recorte horizontal y verifica la cabecera y la vista previa. Mantén el título como texto separado. Para LinkedIn, coloca la portada y sus créditos en los campos de cabecera y conserva las ilustraciones dentro del cuerpo.
 
 Si solicita propuestas visuales, explica dónde irían y qué idea comunicarían; no generes ni publiques imágenes solo por haberlas propuesto. Si autoriza imágenes, usa la skill solicitada o una disponible apropiada, respeta el diseño del sitio y verifica la relación de cada imagen con el texto. Guarda los archivos publicados en `public/images/`, incluye texto alternativo y atribución fiel a sus fuentes y a su modo de creación. Revisa la presentación en navegador cuando sea posible y comunica cualquier limitación.
 
