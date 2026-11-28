@@ -1,12 +1,8 @@
 ---
-title: "Deja de contarle a tus stakeholders cómo lo implementaste"
+title: "Deja de perder la atención de tus stakeholders"
 excerpt: "Qué aprendí haciendo pitches y por qué explicar lo que cambió para el negocio es parte de hacer bien el trabajo técnico."
 date: "2026-11-28T00:00:00.000Z"
 ---
-
-# Deja de contarle a tus stakeholders cómo lo implementaste
-
-## Decir mucho sin decir nada
 
 Hace tiempo, en una presentación con mis compañeros de equipo, les compartí algunas técnicas para comunicarnos de forma más proactiva con nuestros stakeholders. Una de las cosas que les decía era esta:
 
