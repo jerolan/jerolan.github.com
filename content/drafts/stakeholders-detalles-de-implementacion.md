@@ -10,7 +10,7 @@ Hace tiempo, en una presentación con mis compañeros de equipo, les compartí a
 
 Antes de meterme de lleno en la programación, me gustaba ir a eventos como Startup Weekend y a hackatones. Ahí el *pitch* tenía un límite de tiempo. A veces eran cinco minutos. En ese tiempo tenías que explicar tu idea y por qué valía la pena votar por ella.
 
-Por esos años también conocí la [regla 10/20/30 de Guy Kawasaki](https://guykawasaki.com/the_102030_rule/): diez diapositivas, veinte minutos y una fuente de al menos treinta puntos. Lo que aprendí haciendo esos pitches me ha ayudado muchísimo para presentarles ideas a directores, managers y otras personas no técnicas.
+En el Startup Weekend en el que participé me recomendaron usar la [regla 10/20/30 de Guy Kawasaki](https://guykawasaki.com/the_102030_rule/): diez diapositivas, veinte minutos y una fuente de al menos treinta puntos. Lo que aprendí haciendo esos pitches me ha ayudado muchísimo para presentarles ideas a directores, managers y otras personas no técnicas.
 
 ## Un lenguaje que podamos compartir
 
