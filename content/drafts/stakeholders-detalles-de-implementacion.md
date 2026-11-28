@@ -32,4 +32,6 @@ Menciono la programación porque es lo que tengo más cerca. Pero piensa en cuan
 
 No siempre es una excusa. A veces, como profesional, estás tan acostumbrado a hablar de cierta forma que ya no te das cuenta de qué parte de tu explicación no se entiende. Por eso creo que vale la pena aprender un poco de los divulgadores: usar palabras que la otra persona conozca, una analogía cuando ayude y el detalle técnico cuando de verdad haga falta.
 
+Ahí está, para mí, la diferencia entre saber hacer un trabajo técnico y ejercerlo como profesional. Saber cómo lo hiciste es parte de tu oficio. También es parte de tu trabajo explicarle a alguien que no se dedica a lo mismo qué cambió, por qué le importa o qué decisión tiene que tomar.
+
 En tu próxima demo, prueba empezar por lo que cambió para la persona que usa el sistema. Si después alguien te pregunta cómo lo implementaste, ahí sí cuéntale lo del *stored procedure*.
