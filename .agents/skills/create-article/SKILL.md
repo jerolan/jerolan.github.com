@@ -23,6 +23,8 @@ Si pide que el artículo sea público como borrador, haz visible «Draft» en el
 
 ## Ilustraciones y publicación
 
+Prepara una **imagen de portada (header)** para cada artículo, separada de las ilustraciones dentro del texto. Elige una imagen que funcione en recorte horizontal y verifica que el sujeto se entienda en la cabecera y en la vista previa. Mantén el título como texto del artículo, no incrustado en la imagen. Para LinkedIn, coloca la portada en el campo de cabecera y conserva las ilustraciones del cuerpo en su sección correspondiente.
+
 Si solicita propuestas visuales, explica dónde irían y qué idea comunicarían; no generes ni publiques imágenes solo por haberlas propuesto. Si autoriza imágenes, usa la skill solicitada o una disponible apropiada, respeta el diseño del sitio y verifica la relación de cada imagen con el texto. Guarda los archivos publicados en `public/images/`, incluye texto alternativo y atribución fiel a sus fuentes y a su modo de creación. Revisa la presentación en navegador cuando sea posible y comunica cualquier limitación.
 
 Distingue preparar archivos, publicar una versión y publicar cambios posteriores. La autorización del usuario debe cubrir el texto y el destino antes de publicar. En este repositorio, un push a `main` activa el despliegue y `bun run deploy` publica en `gh-pages`. Cuando la publicación esté autorizada, envía únicamente los cambios de la tarea, verifica el despliegue y ofrece la URL; no afirmes que está publicada si no hay evidencia. Conserva los cambios ajenos y no incluyas carpetas privadas.
