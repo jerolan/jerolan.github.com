@@ -2,6 +2,9 @@
 title: "Deja de perder la atención de tus stakeholders"
 excerpt: "Qué aprendí haciendo pitches y por qué explicar lo que cambió para el negocio es parte de hacer bien el trabajo técnico."
 date: "2026-11-28T00:00:00.000Z"
+cover:
+  src: "stakeholders-detalles-de-implementacion/microfono-en-podio.jpg"
+  alt: "Micrófono de podio frente a luces de escenario desenfocadas"
 ---
 
 Hace tiempo, en una presentación con mis compañeros de equipo, les compartí algunas técnicas para comunicarnos de forma más proactiva con nuestros stakeholders. Una de las cosas que les decía era esta:
@@ -43,3 +46,5 @@ No siempre es una excusa. A veces, como profesional, estás tan acostumbrado a h
 Ahí está, para mí, la diferencia entre saber hacer un trabajo técnico y ejercerlo como profesional. Saber cómo lo hiciste es parte de tu oficio. También es parte de tu trabajo explicarle a alguien que no se dedica a lo mismo qué cambió, por qué le importa o qué decisión tiene que tomar.
 
 En tu próxima demo, prueba empezar por lo que cambió para la persona que usa el sistema. Si después alguien te pregunta cómo lo implementaste, ahí sí cuéntale lo del *stored procedure*.
+
+*Foto de portada: [A S M Jobaer, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gooseneck_microphone_on_podium_with_stage_bokeh_lights_01.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Imagen redimensionada y encuadrada para la portada.*
