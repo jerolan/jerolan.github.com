@@ -24,7 +24,11 @@ A veces algo sí es difícil. Y a veces usamos una explicación complicada para 
 
 Así también maleducamos a nuestros stakeholders. Les damos una explicación técnica para justificar por qué algo no se pudo hacer, y esa explicación se vuelve una excusa que llevan a su día a día. He escuchado muchas de esas excusas pasar de un stakeholder a otro hasta llegar a dirección. Años después, escucho a un director decir que dos sistemas no son compatibles o que uno de ellos no soporta cierta cosa.
 
-Luego voy a revisar el trabajo y encuentro justo lo contrario de lo que me contaron: los sistemas sí podían funcionar juntos. La implementación estaba mal hecha. Quien hizo el trabajo, por inexperiencia o por incapacidad, no supo hacerlo bien y le dio una excusa al stakeholder. Años después, esa misma excusa se sigue usando para tomar decisiones como si fuera una limitación del sistema.
+Luego voy a revisar el trabajo y encuentro justo lo contrario de lo que me contaron:
+
+> Los sistemas sí podían funcionar juntos. La implementación estaba mal hecha.
+
+Quien hizo el trabajo, por inexperiencia o por incapacidad, no supo hacerlo bien y le dio una excusa al stakeholder. Años después, esa misma excusa se sigue usando para tomar decisiones como si fuera una limitación del sistema.
 
 ## Esto también pasa fuera de la programación
 
