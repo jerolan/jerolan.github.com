@@ -1,0 +1,85 @@
+---
+import { copy, languageNames, type Alternates, type Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+  alternates: Alternates;
+}
+
+const { locale, alternates } = Astro.props;
+const flags = { es: "mx", en: "gb" };
+const languages = ["es", "en"] as const;
+---
+<nav class="footer-languages" aria-label={copy[locale].language}>
+  {languages.map((language) => (
+    <a href={alternates[language]} lang={language} hreflang={language}
+      aria-label={languageNames[language]} title={languageNames[language]}
+      aria-current={locale === language ? "page" : undefined} data-language-choice>
+      <img src={`/images/aero/famfamfam/${flags[language]}.png`} alt="" width="16" height="11" />
+    </a>
+  ))}
+</nav>
+
+<style>
+  .footer-languages {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--edge);
+    border-radius: 5px;
+    background: var(--satin);
+    box-shadow: inset 0 1px 0 var(--bevel);
+  }
+
+  .footer-languages a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+  }
+
+  .footer-languages a:hover {
+    background-color: #ffffff88;
+  }
+
+  .footer-languages a[aria-current="page"] {
+    border-color: var(--frame-edge);
+    background-color: var(--surface);
+    box-shadow: inset 0 1px 2px #19465a22;
+  }
+
+  .footer-languages a[aria-current="page"]::after {
+    position: absolute;
+    right: 4px;
+    bottom: 5px;
+    width: 7px;
+    height: 4px;
+    border: solid var(--heading);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg);
+    content: "";
+  }
+
+  .footer-languages a:focus-visible {
+    outline-offset: 0;
+    z-index: 1;
+  }
+
+  :global(html.dark) .footer-languages {
+    background: linear-gradient(#36596d, #223f54 48%, #162e40 52%, #27465a);
+  }
+
+  :global(html.dark) .footer-languages a:hover {
+    background-color: #99d8ed26;
+  }
+
+  @media (min-width: 761px) {
+    .footer-languages a {
+      min-width: 34px;
+      min-height: 27px;
+    }
+  }
+</style>

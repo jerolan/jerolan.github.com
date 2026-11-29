@@ -1,8 +1,10 @@
 ---
 import "tailwindcss/tailwind.css";
+import languageScript from "../lib/language-preference.js?raw";
 import themeScript from "../lib/theme.js?raw";
 import "../styles/aero.css";
 import Header from "../components/Header.astro";
+import LanguageSwitcher from "../components/LanguageSwitcher.astro";
 import Sidebar from "../components/Sidebar.astro";
 import { copy, publicPath, type Alternates } from "../lib/locale";
 
@@ -24,6 +26,9 @@ const analyticsId = import.meta.env.PUBLIC_GA_ID;
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
+    {alternates && (
+      <script is:inline data-es={alternates.es} data-en={alternates.en} set:html={languageScript}></script>
+    )}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="follow, index" />
     <meta name="theme-color" content="#0875b0" />
@@ -56,7 +61,7 @@ const analyticsId = import.meta.env.PUBLIC_GA_ID;
   <body id="top">
     <a href="#contenido" class="skip-link">{text.skip}</a>
     <div class="site-frame">
-      <Header locale={locale} path={path} alternates={alternates} />
+      <Header locale={locale} path={path} />
       <div class="site-layout">
         <main id="contenido" class="page-content" tabindex="-1"><slot /></main>
         <Sidebar locale={locale} />
@@ -64,7 +69,10 @@ const analyticsId = import.meta.env.PUBLIC_GA_ID;
       <footer class="site-footer">
         <div class="footer-top">
           <p>{text.personalSite}</p>
-          <a href="#top">{text.backToTop}</a>
+          <div class="footer-actions">
+            <a href="#top">{text.backToTop}</a>
+            {alternates && <LanguageSwitcher {locale} {alternates} />}
+          </div>
         </div>
         {locale === "en" ? (
           <p class="resource-credit">

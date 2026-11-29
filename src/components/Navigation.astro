@@ -1,17 +1,15 @@
 ---
-import { copy, languageNames, localePath, otherLocale, type Alternates, type Locale } from "../lib/locale";
+import { copy, localePath, type Locale } from "../lib/locale";
 
 interface Props {
   locale: Locale;
   path: string;
-  alternates?: Alternates;
 }
 
-const { locale, path, alternates } = Astro.props;
+const { locale, path } = Astro.props;
 const home = localePath(locale);
 const blog = localePath(locale, "blog");
 const inBlog = path === blog || path.startsWith(`${blog}/`);
-const target = otherLocale[locale];
 const text = copy[locale];
 ---
 <nav class="site-navigation" aria-label={text.navigation}>
@@ -36,7 +34,4 @@ const text = copy[locale];
   <a href="https://twitter.com/sediceyerom" class="desktop-nav-link">
     Twitter
   </a>
-  {alternates && (
-    <a href={alternates[target]} lang={target} hreflang={target}>{languageNames[target]}</a>
-  )}
 </nav>

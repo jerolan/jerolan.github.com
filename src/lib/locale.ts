@@ -3,7 +3,6 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 export type Locale = "es" | "en";
 export type Alternates = Record<Locale, string>;
 
-export const otherLocale = { es: "en", en: "es" } as const;
 export const languageNames = { es: "Español", en: "English" };
 
 export function localePath(locale: Locale, path = "") {
@@ -37,6 +36,7 @@ export const copy = {
     monorepoArticle: "Trabajando con Monorepos",
     personalSite: "Jerome Olvera · Sitio personal",
     backToTop: "Volver arriba",
+    language: "Idioma",
     themeAction: "Activar",
     lightTheme: "Aero claro",
     darkTheme: "Aero oscuro",
@@ -59,6 +59,7 @@ export const copy = {
     monorepoArticle: "Trabajando con Monorepos (Spanish)",
     personalSite: "Jerome Olvera · Personal site",
     backToTop: "Back to top",
+    language: "Language",
     themeAction: "Switch to",
     lightTheme: "Light Aero",
     darkTheme: "Dark Aero",

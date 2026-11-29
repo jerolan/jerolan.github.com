@@ -503,11 +503,19 @@ html.dark .header-glass .site-name {
 }
 .footer-top {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
   justify-content: space-between;
 }
 .footer-top p {
   margin: 0;
+}
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
 }
 .resource-credit {
   margin: 4px 0 0;
