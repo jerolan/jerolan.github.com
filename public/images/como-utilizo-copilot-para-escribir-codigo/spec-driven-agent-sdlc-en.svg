@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 735" width="480" height="735" role="img" aria-labelledby="title desc">
+<title id="title">Spec-driven development lifecycle</title>
+<desc id="desc">A Jira user story goes to task-builder, builder and review. Drift returns to task-builder. An approved review updates technical documentation before the next user story.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#506b7c"/></marker></defs>
+<g fill="none" stroke="#506b7c" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)">
+<path d="M 240 105 V 155"/>
+<path d="M 240 240 V 290"/>
+<path d="M 240 375 V 425"/>
+<path d="M 240 510 V 560"/>
+<path d="M 65 467 H 30 V 197 H 65"/>
+<path d="M 65 602 H 15 V 690 H 465 V 68 H 370"/>
+</g><g font-family="Arial, sans-serif" font-weight="600" text-anchor="middle">
+<rect x="110" y="30" width="260" height="75" rx="12" fill="#c92577"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="74.5">User story (Jira)</tspan></text>
+<rect x="65" y="155" width="350" height="85" rx="12" fill="#7435e5"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="191.5">Task-builder</tspan><tspan x="240" y="217.5">Plan and write task file</tspan></text>
+<rect x="65" y="290" width="350" height="85" rx="12" fill="#a05a00"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="326.5">Builder</tspan><tspan x="240" y="352.5">Implement (Codex 5.3)</tspan></text>
+<rect x="65" y="425" width="350" height="85" rx="12" fill="#3479e4"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="448.5">Review</tspan><tspan x="240" y="474.5">Audit completeness and drift</tspan><tspan x="240" y="500.5">(Opus 4.6)</tspan></text>
+<rect x="65" y="560" width="350" height="85" rx="12" fill="#007e59"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="596.5">Memory-writer</tspan><tspan x="240" y="622.5">Update technical docs (Opus 4.6)</tspan></text>
+<rect x="42.5" y="376" width="65" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+<text x="75" y="397" font-size="16" fill="#17364a">Drift</text>
+<rect x="216" y="521" width="48" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+<text x="240" y="542" font-size="16" fill="#17364a">OK</text>
+<rect x="48" y="665" width="144" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+<text x="120" y="686" font-size="16" fill="#17364a">Next user story</text>
+</g></svg>

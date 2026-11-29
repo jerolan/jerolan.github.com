@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1140" width="480" height="1140" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-agent router pattern</title>
+  <desc id="desc">A coder routes frontend, backend, testing and infrastructure tasks to specialized workers. Their results return to the main agent.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#506b7c"/></marker></defs>
+  <g fill="none" stroke="#506b7c" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M 240 110 V 145 H 50 V 227 H 110"/>
+    <path d="M 370 227 H 430 V 870 H 240 V 900"/>
+    <path d="M 240 110 V 145 H 50 V 402 H 110"/>
+    <path d="M 370 402 H 430 V 870 H 240 V 900"/>
+    <path d="M 240 110 V 145 H 50 V 577 H 110"/>
+    <path d="M 370 577 H 430 V 870 H 240 V 900"/>
+    <path d="M 240 110 V 145 H 50 V 752 H 110"/>
+    <path d="M 370 752 H 430 V 870 H 240 V 900"/>
+    <path d="M 240 970 V 1020"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="90" y="30" width="300" height="80" rx="12" fill="#7435e5"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="63">Coder</tspan><tspan x="240" y="91">(main router)</tspan></text>
+    <rect x="110" y="185" width="260" height="85" rx="12" fill="#3479e4"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="220.5">FE Developer</tspan><tspan x="240" y="248.5">+ React skills</tspan></text>
+    <rect x="110" y="360" width="260" height="85" rx="12" fill="#a05a00"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="395.5">Backend Developer</tspan><tspan x="240" y="423.5">+ API skills</tspan></text>
+    <rect x="110" y="535" width="260" height="85" rx="12" fill="#007e59"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="570.5">QA / Tester</tspan><tspan x="240" y="598.5">+ testing skills</tspan></text>
+    <rect x="110" y="710" width="260" height="85" rx="12" fill="#c92577"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="745.5">DevOps</tspan><tspan x="240" y="773.5">+ IaC skills</tspan></text>
+    <rect x="115" y="900" width="250" height="70" rx="12" fill="#5c5ce8"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="942">Result</tspan></text>
+    <rect x="65" y="1020" width="350" height="80" rx="12" fill="#7435e5"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="1053">Main agent</tspan><tspan x="240" y="1081">receives result</tspan></text>
+    <rect x="150" y="147" width="180" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+    <text x="240" y="168" font-size="17" fill="#17364a">Frontend task</text>
+    <rect x="150" y="322" width="180" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+    <text x="240" y="343" font-size="17" fill="#17364a">Backend task</text>
+    <rect x="150" y="497" width="180" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+    <text x="240" y="518" font-size="17" fill="#17364a">Testing task</text>
+    <rect x="150" y="672" width="180" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+    <text x="240" y="693" font-size="17" fill="#17364a">Infra task</text>
+  </g>
+</svg>

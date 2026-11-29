@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1080" width="480" height="1080" role="img" aria-labelledby="title desc">
+  <title id="title">Competing solutions pattern</title>
+  <desc id="desc">Three subagents using different models each produce a solution. A reviewer compares them and selects the winner.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#506b7c"/></marker></defs>
+  <g fill="none" stroke="#506b7c" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M 240 110 V 145 H 35 V 245 H 65"/>
+    <path d="M 245 245 H 285"/>
+    <path d="M 435 245 H 455 V 800 H 240 V 830"/>
+    <path d="M 240 110 V 145 H 35 V 465 H 65"/>
+    <path d="M 245 465 H 285"/>
+    <path d="M 435 465 H 455 V 800 H 240 V 830"/>
+    <path d="M 240 110 V 145 H 35 V 685 H 65"/>
+    <path d="M 245 685 H 285"/>
+    <path d="M 435 685 H 455 V 800 H 240 V 830"/>
+    <path d="M 240 920 V 970"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="90" y="30" width="300" height="80" rx="12" fill="#5c5ce8"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="77">Task to solve</tspan></text>
+    <rect x="65" y="200" width="180" height="90" rx="12" fill="#3479e4"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="155" y="238">Subagent 1</tspan><tspan x="155" y="266">(Model A)</tspan></text>
+    <rect x="285" y="200" width="150" height="90" rx="12" fill="#7435e5"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="360" y="252">Solution 1</tspan></text>
+    <rect x="65" y="420" width="180" height="90" rx="12" fill="#a05a00"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="155" y="458">Subagent 2</tspan><tspan x="155" y="486">(Model B)</tspan></text>
+    <rect x="285" y="420" width="150" height="90" rx="12" fill="#7435e5"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="360" y="472">Solution 2</tspan></text>
+    <rect x="65" y="640" width="180" height="90" rx="12" fill="#c92577"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="155" y="678">Subagent 3</tspan><tspan x="155" y="706">(Model C)</tspan></text>
+    <rect x="285" y="640" width="150" height="90" rx="12" fill="#7435e5"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="360" y="692">Solution 3</tspan></text>
+    <rect x="45" y="830" width="390" height="90" rx="12" fill="#7435e5"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="868">Reviewer compares and</tspan><tspan x="240" y="896">chooses the best solution</tspan></text>
+    <rect x="90" y="970" width="300" height="70" rx="12" fill="#007e59"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="1012">Winning solution</tspan></text>
+  </g>
+</svg>
