@@ -1,0 +1,19 @@
+---
+import Layout from "../../../layouts/Site.astro";
+import BlogList from "../../../components/BlogList.astro";
+import { pairedPages } from "../../../lib/locale";
+import { getEnglishPosts } from "../../../lib/posts";
+
+const posts = await getEnglishPosts();
+const heading = `Article archive · ${posts.length} ${posts.length === 1 ? "post" : "posts"}`;
+---
+<Layout title="Jerome Olvera" description="Blog" alternates={pairedPages("blog")}>
+  <header class="section-title">
+    <h1>Articles</h1>
+    <p>Software, leadership, and other things I’m interested in.</p>
+  </header>
+  <section class="aero-panel" aria-label={heading}>
+    <h2 class="panel-heading">{heading}</h2>
+    <BlogList posts={posts} locale="en" />
+  </section>
+</Layout>

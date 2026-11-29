@@ -1,10 +1,11 @@
 ---
 import Layout from "../layouts/Site.astro";
 import BlogList from "../components/BlogList.astro";
+import { pairedPages } from "../lib/locale";
 import { getPosts } from "../lib/posts";
 const posts = (await getPosts()).slice(0, 4);
 ---
-<Layout title="Jerome Olvera" description="Software Engineer">
+<Layout title="Jerome Olvera" description="Software Engineer" alternates={pairedPages()}>
   <section class="aero-panel welcome-panel">
     <h1 class="panel-heading">Hola, soy Jerome.</h1>
     <div class="welcome-content">

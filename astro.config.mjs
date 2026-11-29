@@ -22,6 +22,11 @@ export default defineConfig({
   site: "https://jerolan.github.io",
   output: "static",
   trailingSlash: "never",
+  i18n: {
+    locales: ["es", "en"],
+    defaultLocale: "es",
+    routing: { prefixDefaultLocale: false },
+  },
   // GitHub Pages serves flat .html files at their historical extensionless URLs.
   build: { format: "file" },
   markdown: {

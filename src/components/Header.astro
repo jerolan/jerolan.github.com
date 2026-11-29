@@ -1,16 +1,25 @@
 ---
 import Navigation from "./Navigation.astro";
 import ThemeToggle from "./ThemeToggle.astro";
+import { localePath, type Alternates, type Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+  path: string;
+  alternates?: Alternates;
+}
+
+const { locale, path, alternates } = Astro.props;
 ---
 <header class="site-header">
   <div class="header-glass">
     <div class="site-identity">
-      <a href="/" class="site-name">
+      <a href={localePath(locale)} class="site-name">
         Jerome Olvera
       </a>
       <p class="site-role">Software Engineer</p>
     </div>
-    <ThemeToggle />
+    <ThemeToggle locale={locale} />
   </div>
-  <Navigation />
+  <Navigation {locale} {path} {alternates} />
 </header>

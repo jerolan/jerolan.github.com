@@ -1,0 +1,9 @@
+---
+import Article from "../../../components/Article.astro";
+import { getArticlePaths } from "../../../lib/posts";
+
+export function getStaticPaths() {
+  return getArticlePaths("en");
+}
+---
+<Article {...Astro.props} locale="en" />

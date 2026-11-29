@@ -4,20 +4,24 @@ import themeScript from "../lib/theme.js?raw";
 import "../styles/aero.css";
 import Header from "../components/Header.astro";
 import Sidebar from "../components/Sidebar.astro";
+import { copy, publicPath, type Alternates } from "../lib/locale";
 
 interface Props {
   title: string;
   description: string;
   cover?: string;
+  alternates?: Alternates;
 }
-const { title, description, cover } = Astro.props;
+const { title, description, cover, alternates } = Astro.props;
 const pageTitle = title === "Jerome Olvera" ? `${title} | ${description}` : `${title} | Jerome Olvera`;
-const path = Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+const locale = Astro.currentLocale === "en" ? "en" : "es";
+const text = copy[locale];
+const path = publicPath(Astro.url.pathname);
 const canonical = new URL(path, Astro.site);
 const analyticsId = import.meta.env.PUBLIC_GA_ID;
 ---
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,6 +31,9 @@ const analyticsId = import.meta.env.PUBLIC_GA_ID;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates && Object.entries(alternates).map(([language, href]) => (
+      <link rel="alternate" hreflang={language} href={new URL(href, Astro.site)} />
+    ))}
     <meta property="og:site_name" content="Jerome Olvera" />
     <meta property="og:description" content={description} />
     {cover && <meta property="og:image" content={new URL(cover, Astro.site)} />}
@@ -47,23 +54,29 @@ const analyticsId = import.meta.env.PUBLIC_GA_ID;
     )}
   </head>
   <body id="top">
-    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <a href="#contenido" class="skip-link">{text.skip}</a>
     <div class="site-frame">
-      <Header />
+      <Header locale={locale} path={path} alternates={alternates} />
       <div class="site-layout">
         <main id="contenido" class="page-content" tabindex="-1"><slot /></main>
-        <Sidebar />
+        <Sidebar locale={locale} />
       </div>
       <footer class="site-footer">
         <div class="footer-top">
-          <p>Jerome Olvera · Sitio personal</p>
-          <a href="#top">Volver arriba</a>
+          <p>{text.personalSite}</p>
+          <a href="#top">{text.backToTop}</a>
         </div>
-        <p class="resource-credit">
+        {locale === "en" ? (
+          <p class="resource-credit">
+            Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>.
+            Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.
+            <a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.
+          </p>
+        ) : <p class="resource-credit">
           Estética y recursos de <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>.
           Iconos <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.
           <a href="/creditos">Créditos y fuentes</a>.
-        </p>
+        </p>}
       </footer>
     </div>
   </body>

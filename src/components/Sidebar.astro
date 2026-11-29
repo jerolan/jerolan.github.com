@@ -1,12 +1,20 @@
 ---
 import LinkPanel from "./LinkPanel.astro";
+import { copy, localePath, type Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const text = copy[locale];
 ---
 <aside
   class="site-sidebar"
-  aria-label="Acerca de Jerome y otros enlaces"
+  aria-label={text.sidebar}
 >
   <section class="aero-panel profile-panel">
-    <h2 class="panel-heading">Mi perfil</h2>
+    <h2 class="panel-heading">{text.profile}</h2>
     <div class="profile-content">
       <div class="profile-orb" aria-hidden="true">
         JO
@@ -15,14 +23,14 @@ import LinkPanel from "./LinkPanel.astro";
         class="aero-button"
         href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/"
       >
-        Ver LinkedIn
+        {text.linkedIn}
       </a>
     </div>
   </section>
-  <LinkPanel title="Explorar">
+  <LinkPanel title={text.explore}>
     <li>
-      <a href="/">
-        Inicio
+      <a href={localePath(locale)}>
+        {text.home}
         <img
           src="/images/aero/oxygen/go-home.png"
           alt=""
@@ -32,7 +40,7 @@ import LinkPanel from "./LinkPanel.astro";
       </a>
     </li>
     <li>
-      <a href="/blog">Todos los artículos</a>
+      <a href={localePath(locale, "blog")}>{text.allPosts}</a>
     </li>
     <li>
       <a href="https://github.com/jerolan">GitHub</a>
@@ -41,7 +49,7 @@ import LinkPanel from "./LinkPanel.astro";
       <a href="https://twitter.com/sediceyerom">Twitter</a>
     </li>
   </LinkPanel>
-  <LinkPanel title="Pasatiempos y comunidades" green>
+  <LinkPanel title={text.communities} green>
     <li>
       <a href="https://www.facebook.com/javascriptmerida/">
         JavaScript Merida
@@ -60,15 +68,15 @@ import LinkPanel from "./LinkPanel.astro";
       <a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a>
     </li>
   </LinkPanel>
-  <LinkPanel title="En otras páginas">
+  <LinkPanel title={text.elsewhere}>
     <li>
       <a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">
-        React In Theory (Eng)
+        {text.reactArticle}
       </a>
     </li>
     <li>
       <a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">
-        Trabajando con Monorepos
+        {text.monorepoArticle}
       </a>
     </li>
   </LinkPanel>

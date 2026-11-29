@@ -21,10 +21,11 @@
     themeColor.content = dark ? "#091725" : "#0875b0";
 
     if (toggle) {
-      const label = dark ? "Aero claro" : "Aero oscuro";
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
       toggle.setAttribute("aria-pressed", String(dark));
-      toggle.setAttribute("aria-label", `Activar ${label}`);
-      toggle.title = `Activar ${label}`;
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
       toggle.querySelector(".theme-toggle-label").textContent = label;
     }
   }

@@ -1,0 +1,57 @@
+---
+import { statSync } from "node:fs";
+import { resolve } from "node:path";
+import { render } from "astro:content";
+import Layout from "../layouts/Site.astro";
+import { formatDate, dateTime, type Article } from "../lib/posts";
+import { copy, localePath, type Alternates, type Locale } from "../lib/locale";
+import "../styles/markdown.css";
+
+interface Props {
+  post: Article;
+  locale: Locale;
+  alternates?: Alternates;
+}
+
+const { post, locale, alternates } = Astro.props;
+const text = copy[locale];
+const { title, excerpt, date, author = "Jerome Olvera", cover } = post.data;
+// A historical article supplies cover metadata but has no published cover file.
+const coverFile = resolve("public/images", cover.src);
+const coverUrl = statSync(coverFile, { throwIfNoEntry: false })?.isFile()
+  ? `/images/${cover.src}`
+  : undefined;
+const { Content } = await render(post);
+---
+<Layout title={title} description={excerpt} cover={coverUrl} alternates={alternates}>
+  <nav class="article-breadcrumb" aria-label={text.breadcrumb}>
+    <ol>
+      <li><a href={localePath(locale)}>{text.home}</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={localePath(locale, "blog")}>{text.blog}</a></li>
+      <li aria-hidden="true">/</li>
+      <li aria-current="page">{title}</li>
+    </ol>
+  </nav>
+  <article class="aero-panel article-panel">
+    <div class="panel-heading">{text.article}</div>
+    <div class="article-panel-body">
+      <h1 class="article-heading">{title}</h1>
+      <p class="article-meta">
+        <span>{author}</span>
+        <span aria-hidden="true">·</span>
+        <time datetime={dateTime(date)}>{formatDate(date, locale)}</time>
+      </p>
+      <div class="article-content">
+        {coverUrl && <figure class="article-cover">
+          <div class="relative aspect-video w-full overflow-hidden">
+            <img src={coverUrl} alt={cover.alt} loading="lazy" decoding="async"
+              class="object-contain object-center" style="position:absolute;inset:0;width:100%;height:100%" />
+          </div>
+          <figcaption>{cover.alt}</figcaption>
+        </figure>}
+        <div class="markdown"><Content /></div>
+      </div>
+    </div>
+  </article>
+</Layout>

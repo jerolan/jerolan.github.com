@@ -1,0 +1,45 @@
+---
+import Layout from "../../layouts/Site.astro";
+import BlogList from "../../components/BlogList.astro";
+import { localePath, pairedPages } from "../../lib/locale";
+import { getEnglishPosts } from "../../lib/posts";
+
+const posts = (await getEnglishPosts()).slice(0, 4);
+---
+<Layout title="Jerome Olvera" description="Software Engineer" alternates={pairedPages()}>
+  <section class="aero-panel welcome-panel">
+    <h1 class="panel-heading">Hi, I’m Jerome.</h1>
+    <div class="welcome-content">
+      <p>
+        I’m a software engineer who cares about technology and building effective teams.
+        I’m interested in UX design and Lean Thinking. I like working with others, and I
+        use practices like pair programming to improve code quality and help teams work
+        better together. I want to build products that make people’s experience better.
+      </p>
+    </div>
+  </section>
+  <section class="aero-panel">
+    <h2 class="panel-heading">Latest articles</h2>
+    <BlogList posts={posts} locale="en" />
+    <div class="panel-actions">
+      <a href={localePath("en", "blog")} class="aero-button">View all articles</a>
+    </div>
+  </section>
+  <section class="aero-panel panel-green">
+    <h2 class="panel-heading">Experience</h2>
+    <ul class="work-links">
+      <li>
+        <a href="https://gbm.com/">GBM</a>
+        <p>Unlocking the financial potential of Mexico and its people</p>
+      </li>
+      <li>
+        <a href="https://yellowme.mx/">Yellowme</a>
+        <p>Growing teams</p>
+      </li>
+      <li>
+        <a href="https://www.joinenso.com/">Enso</a>
+        <p>Creating a new generation of financial services</p>
+      </li>
+    </ul>
+  </section>
+</Layout>

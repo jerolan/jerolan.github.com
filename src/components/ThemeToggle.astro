@@ -1,4 +1,16 @@
-<button type="button" class="theme-toggle" aria-label="Activar Aero oscuro" aria-pressed="false" title="Activar Aero oscuro">
+---
+import { copy, type Locale } from "../lib/locale";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { themeAction, lightTheme, darkTheme } = copy[locale];
+const action = `${themeAction} ${darkTheme}`;
+---
+<button type="button" class="theme-toggle" aria-label={action} aria-pressed="false" title={action}
+  data-light-label={lightTheme} data-dark-label={darkTheme} data-theme-action={themeAction}>
   <svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <g class="theme-sun">
@@ -7,7 +19,7 @@
     </g>
     <path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" />
   </svg>
-  <span class="theme-toggle-label">Aero oscuro</span>
+  <span class="theme-toggle-label">{darkTheme}</span>
 </button>
 
 <style>

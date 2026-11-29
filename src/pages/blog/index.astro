@@ -1,11 +1,12 @@
 ---
 import Layout from "../../layouts/Site.astro";
 import BlogList from "../../components/BlogList.astro";
+import { pairedPages } from "../../lib/locale";
 import { getPosts } from "../../lib/posts";
 const posts = await getPosts();
 const heading = `Archivo de artículos · ${posts.length} publicaciones`;
 ---
-<Layout title="Jerome Olvera" description="Blog">
+<Layout title="Jerome Olvera" description="Blog" alternates={pairedPages("blog")}>
   <header class="section-title">
     <h1>Artículos</h1>
     <p>Software, liderazgo y otras cosas que me interesan.</p>
