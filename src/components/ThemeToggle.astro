@@ -1,0 +1,18 @@
+<button type="button" class="theme-toggle" aria-label="Activar Aero oscuro" aria-pressed="false" title="Activar Aero oscuro">
+  <svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <g class="theme-sun">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+    </g>
+    <path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" />
+  </svg>
+  <span class="theme-toggle-label">Aero oscuro</span>
+</button>
+
+<style>
+  :global(html:not(.dark)) .theme-sun,
+  :global(html.dark) .theme-moon {
+    display: none;
+  }
+</style>

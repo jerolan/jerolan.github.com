@@ -1,0 +1,17 @@
+---
+import Layout from "../../layouts/Site.astro";
+import BlogList from "../../components/BlogList.astro";
+import { getPosts } from "../../lib/posts";
+const posts = await getPosts();
+const heading = `Archivo de artículos · ${posts.length} publicaciones`;
+---
+<Layout title="Jerome Olvera" description="Blog">
+  <header class="section-title">
+    <h1>Artículos</h1>
+    <p>Software, liderazgo y otras cosas que me interesan.</p>
+  </header>
+  <section class="aero-panel" aria-label={heading}>
+    <h2 class="panel-heading">{heading}</h2>
+    <BlogList posts={posts} />
+  </section>
+</Layout>

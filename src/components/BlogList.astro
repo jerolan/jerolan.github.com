@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, dateTime } from "../lib/posts";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+}
+const { posts } = Astro.props;
+---
+<ul class="topic-list">
+  {posts.map(({ id, data: { title, date, excerpt } }) => (
+    <li class="topic-row">
+      <img class="topic-icon" src="/images/aero/notes.png" alt="" width="24" height="24" />
+      <h3 class="topic-title"><a href={`/blog/${id}`}>{title}</a></h3>
+      <time class="topic-date" datetime={dateTime(date)}>{formatDate(date)}</time>
+      <p class="topic-excerpt">{excerpt}</p>
+    </li>
+  ))}
+</ul>

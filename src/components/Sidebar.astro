@@ -1,0 +1,75 @@
+---
+import LinkPanel from "./LinkPanel.astro";
+---
+<aside
+  class="site-sidebar"
+  aria-label="Acerca de Jerome y otros enlaces"
+>
+  <section class="aero-panel profile-panel">
+    <h2 class="panel-heading">Mi perfil</h2>
+    <div class="profile-content">
+      <div class="profile-orb" aria-hidden="true">
+        JO
+      </div>
+      <a
+        class="aero-button"
+        href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/"
+      >
+        Ver LinkedIn
+      </a>
+    </div>
+  </section>
+  <LinkPanel title="Explorar">
+    <li>
+      <a href="/">
+        Inicio
+        <img
+          src="/images/aero/oxygen/go-home.png"
+          alt=""
+          width="24"
+          height="24"
+        />
+      </a>
+    </li>
+    <li>
+      <a href="/blog">Todos los artículos</a>
+    </li>
+    <li>
+      <a href="https://github.com/jerolan">GitHub</a>
+    </li>
+    <li>
+      <a href="https://twitter.com/sediceyerom">Twitter</a>
+    </li>
+  </LinkPanel>
+  <LinkPanel title="Pasatiempos y comunidades" green>
+    <li>
+      <a href="https://www.facebook.com/javascriptmerida/">
+        JavaScript Merida
+        <img
+          src="/images/aero/oxygen/applications-internet.png"
+          alt=""
+          width="24"
+          height="24"
+        />
+      </a>
+    </li>
+    <li>
+      <a href="https://www.awayfromjs.dev/">Away from JavaScript</a>
+    </li>
+    <li>
+      <a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a>
+    </li>
+  </LinkPanel>
+  <LinkPanel title="En otras páginas">
+    <li>
+      <a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">
+        React In Theory (Eng)
+      </a>
+    </li>
+    <li>
+      <a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">
+        Trabajando con Monorepos
+      </a>
+    </li>
+  </LinkPanel>
+</aside>

@@ -1,31 +1,41 @@
-# This workflow will do a clean install of node dependencies, cache/restore them, build the source code and run tests across different versions of node
-# For more information see: https://help.github.com/actions/language-and-framework-guides/using-nodejs-with-github-actions
-
 name: Deploy
 
 on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-github-pages
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Get latest code
+      - name: Check out main commit
         uses: actions/checkout@v6
-      - name: Setup Bun
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Set up Bun
         uses: oven-sh/setup-bun@v2
         with:
-          bun-version: latest
+          bun-version: '1.4.3'
       - name: Install dependencies
-        run: bun install
-      - name: Deploy on Github Pages
+        run: bun install --frozen-lockfile
+      - name: Build the static site
+        run: bun run build
+        env:
+          PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}
+      - name: Publish to GitHub Pages
         run: |
-          git remote set-url origin https://git:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git
+          git remote set-url origin "https://git:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           git config user.name "github-actions-bot"
           git config user.email "support+actions@github.com"
-          bun run deploy
+          bun run deploy --message "Publish ${GITHUB_SHA}"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID }}

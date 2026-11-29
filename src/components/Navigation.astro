@@ -1,0 +1,28 @@
+---
+const { pathname } = Astro.url;
+const isHome = pathname === "/" || pathname === "/index.html";
+const inBlog = pathname === "/blog" || pathname === "/blog.html" || pathname.startsWith("/blog/");
+---
+<nav class="site-navigation" aria-label="Navegación principal">
+  <a href="/" aria-current={isHome ? "page" : undefined}>
+    Inicio
+  </a>
+  <a
+    href="/blog"
+    aria-current={inBlog ? "page" : undefined}
+  >
+    Artículos
+  </a>
+  <a href="https://github.com/jerolan" class="desktop-nav-link">
+    GitHub
+  </a>
+  <a
+    href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/"
+    class="desktop-nav-link"
+  >
+    LinkedIn
+  </a>
+  <a href="https://twitter.com/sediceyerom" class="desktop-nav-link">
+    Twitter
+  </a>
+</nav>

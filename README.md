@@ -1,32 +1,22 @@
 # jerolan.github.com
 
-Source code for my personal site.
-This site has been built with [Next.js](https://nextjs.org/) and [Tailwind.css](https://tailwindcss.com/docs/theme#app).
+Sitio personal de Jerome Olvera, generado con Astro y publicado en [GitHub Pages](https://jerolan.github.io/).
 
-## Development
+## Desarrollo
 
-If you want to make use of this project, you will only need Bun installed. You can get Bun at [https://bun.sh/](https://bun.sh/).
+Usa Node.js 24 y Bun 1.4.3.
 
-### 1. Install the dependencies
-
-```bash
-bun install
-```
-
-### 2. Run the project
-
-```bash
+```sh
+bun install --frozen-lockfile
 bun start
 ```
 
-### 3. Build and deploy
+`bun run build` valida la colección de artículos y genera el sitio estático en `dist/`. Usa `bun run preview` para revisar ese resultado en el navegador.
 
-This command will generate the static site (thanks to next static export) on `/out`. You can serve it with any HTTP server, like [Netlify](https://app.netlify.com/) or Github Pages.
+## Publicar un artículo
 
-```bash
-bun run deploy
-```
+Guarda el Markdown en `data/<slug>.md`. Conserva el nombre del archivo al editar un artículo publicado porque determina su ruta `/blog/<slug>`. El archivo de artículos se ordena por fecha, del más reciente al más antiguo.
 
-### 5. Additional notes
+Incluye `title`, `excerpt`, `date` (fecha ISO o fecha y hora ISO con zona), `cover.src` (ruta relativa a `public/images/`) y `cover.alt`. `author` es opcional. Guarda las imágenes en `public/images/` y enlázalas desde el cuerpo con rutas `/images/…`. Comprueba la portada, los créditos y la representación del Markdown en la compilación.
 
-You probably will need to replace `public/.well-known`
+Un push a `main` activa el workflow **Deploy**, que compila Astro y publica `dist/` en la rama `gh-pages`. GitHub Pages sirve esa rama en el dominio actual.

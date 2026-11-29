@@ -13,6 +13,8 @@
 /out/
 
 # production
+/dist/
+/.astro/
 /build
 
 # misc

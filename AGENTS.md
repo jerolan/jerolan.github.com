@@ -8,12 +8,12 @@ Perfil de LinkedIn: https://www.linkedin.com/in/jerome-olvera-a0073ab5/
 
 ## Sitio y artículos
 
-- El sitio usa Next.js, React y Tailwind CSS, con Bun y `bun.lockb`.
-- Los artículos públicos están en `data/<slug>.md`. `lib/postDataSource.js` lee todos los archivos de esa carpeta como artículos.
+- El sitio usa Astro estático y Tailwind CSS, con Node.js 24, Bun 1.4.3 y `bun.lock`.
+- Los artículos públicos están en `data/<slug>.md`. La colección definida en `src/content.config.ts` valida los metadatos y deriva el slug del nombre del archivo.
 - Conservar los slugs existentes y los campos `title`, `excerpt`, `date`, `cover.src` y `cover.alt` del frontmatter. Revisar el formato de artículos vecinos antes de agregar uno.
 - Las imágenes están en `public/images/`. Comprobar que las referencias correspondan a archivos existentes.
-- `bun install` instala dependencias, `bun start` inicia desarrollo y `bun run build` genera la exportación estática en `out/`.
-- `bun run deploy` publica en la rama `gh-pages`. Un push a `main` activa `.github/workflows/deploy.yml` y publica el sitio. Tener presente ese efecto antes de enviar cambios.
+- `bun install --frozen-lockfile` instala dependencias, `bun start` inicia desarrollo y `bun run build` genera el sitio en `dist/`. `bun run preview` sirve la compilación para revisarla.
+- Un push a `main` activa `.github/workflows/deploy.yml`, que compila el sitio y publica `dist/` en la rama `gh-pages`. Tener presente ese efecto antes de enviar cambios.
 - Para cambios de código, ejecutar las verificaciones que correspondan. Para cambios editoriales, revisar frontmatter, enlaces, imágenes y representación cuando afecte al formato. No agregar pruebas que solo repitan el contenido.
 
 ## Trabajo editorial y LinkedIn

@@ -1,35 +1,24 @@
 {
-  "name": "learn-starter",
+  "name": "jerolan.github.com",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "bun@1.4.3",
   "scripts": {
-    "deploy": "bun run build && bunx gh-pages -d out -b gh-pages --dotfiles",
-    "build": "next build",
-    "start": "next dev",
-    "serve": "next build && next start",
-    "lint": "./node_modules/.bin/eslint --ext .js .",
-    "format": "prettier --write ."
-  },
-  "eslintConfig": {
-    "extends": "react-app"
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "gh-pages --dist dist --branch gh-pages --dotfiles"
   },
   "dependencies": {
-    "gray-matter": "4.0.3",
-    "next": "latest",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "remark": "15.0.1",
-    "remark-gfm": "^4.0.1",
-    "remark-html": "16.0.1",
-    "sharp": "0.34.5",
-    "usehooks-ts": "3.1.1"
+    "@astrojs/markdown-remark": "7.3.10",
+    "astro": "7.4.13",
+    "rehype-sanitize": "6.0.0",
+    "unist-util-visit": "5.2.0"
   },
   "devDependencies": {
     "autoprefixer": "10.4.23",
-    "eslint": "9.39.2",
-    "eslint-config-react-app": "7.0.1",
+    "gh-pages": "6.3.0",
     "postcss": "8.5.6",
-    "prettier": "3.7.4",
     "tailwindcss": "3.3.3"
   }
 }

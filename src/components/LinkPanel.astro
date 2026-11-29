@@ -1,0 +1,7 @@
+---
+const { title, green = false } = Astro.props;
+---
+<section class:list={["aero-panel", { "panel-green": green }]}>
+  <h2 class="panel-heading">{title}</h2>
+  <ul class="sidebar-links"><slot /></ul>
+</section>

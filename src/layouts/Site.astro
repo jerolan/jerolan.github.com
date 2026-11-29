@@ -1,0 +1,70 @@
+---
+import "tailwindcss/tailwind.css";
+import themeScript from "../lib/theme.js?raw";
+import "../styles/aero.css";
+import Header from "../components/Header.astro";
+import Sidebar from "../components/Sidebar.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  cover?: string;
+}
+const { title, description, cover } = Astro.props;
+const pageTitle = title === "Jerome Olvera" ? `${title} | ${description}` : `${title} | Jerome Olvera`;
+const path = Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+const canonical = new URL(path, Astro.site);
+const analyticsId = import.meta.env.PUBLIC_GA_ID;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="follow, index" />
+    <meta name="theme-color" content="#0875b0" />
+    <script is:inline set:html={themeScript}></script>
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Jerome Olvera" />
+    <meta property="og:description" content={description} />
+    {cover && <meta property="og:image" content={new URL(cover, Astro.site)} />}
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@sediceyerom" />
+    {analyticsId && (
+      <>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(analyticsId)}`}></script>
+        <script define:vars={{ analyticsId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        </script>
+      </>
+    )}
+  </head>
+  <body id="top">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <div class="site-frame">
+      <Header />
+      <div class="site-layout">
+        <main id="contenido" class="page-content" tabindex="-1"><slot /></main>
+        <Sidebar />
+      </div>
+      <footer class="site-footer">
+        <div class="footer-top">
+          <p>Jerome Olvera · Sitio personal</p>
+          <a href="#top">Volver arriba</a>
+        </div>
+        <p class="resource-credit">
+          Estética y recursos de <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>.
+          Iconos <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.
+          <a href="/creditos">Créditos y fuentes</a>.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
