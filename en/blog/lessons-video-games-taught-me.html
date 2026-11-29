@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="follow, index"><meta name="theme-color" content="#0875b0"><script>(() => {
+  const key = "dark-mode-enabled";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      return saved === "true" ? "dark" : saved === "false" ? "light" : "system";
+    } catch {
+      return root.dataset.themePreference || "system";
+    }
+  };
+
+  let toggle;
+  function apply(preference) {
+    const dark = preference === "dark" || (preference === "system" && media.matches);
+    root.classList.toggle("dark", dark);
+    root.dataset.themePreference = preference;
+    themeColor.content = dark ? "#091725" : "#0875b0";
+
+    if (toggle) {
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
+      toggle.querySelector(".theme-toggle-label").textContent = label;
+    }
+  }
+
+  const sync = () => apply(readPreference());
+  sync();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.querySelector(".theme-toggle");
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark ? "dark" : "light");
+      try {
+        window.localStorage.setItem(key, String(dark));
+      } catch {
+        // The theme still works for this page when storage is unavailable.
+      }
+    });
+
+    media.addEventListener("change", () => {
+      if (root.dataset.themePreference === "system") sync();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  });
+})();
+</script><title>The most important lessons video games have taught me | Jerome Olvera</title><meta name="description" content="Focus on your goals, develop determination, and help others once you achieve them. Games like 'Undertale' and books like 'Clean Coder' teach the value of finishing what we start. Don't let social media manipulate your emotions and distract you from what matters."><link rel="canonical" href="https://jerolan.github.io/en/blog/lessons-video-games-taught-me"><link rel="alternate" hreflang="es" href="https://jerolan.github.io/blog/determinacion"><link rel="alternate" hreflang="en" href="https://jerolan.github.io/en/blog/lessons-video-games-taught-me"><meta property="og:site_name" content="Jerome Olvera"><meta property="og:description" content="Focus on your goals, develop determination, and help others once you achieve them. Games like 'Undertale' and books like 'Clean Coder' teach the value of finishing what we start. Don't let social media manipulate your emotions and distract you from what matters."><meta property="og:image" content="https://jerolan.github.io/images/determinacion.png"><meta name="twitter:title" content="The most important lessons video games have taught me"><meta name="twitter:description" content="Focus on your goals, develop determination, and help others once you achieve them. Games like 'Undertale' and books like 'Clean Coder' teach the value of finishing what we start. Don't let social media manipulate your emotions and distract you from what matters."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sediceyerom"><script async src="https://www.googletagmanager.com/gtag/js?id=398760427"></script><script>(function(){const analyticsId = "398760427";
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        })();</script><link rel="stylesheet" href="/_astro/Site.BxBowdzw.css"><style>.markdown{color:#244b60;overflow-wrap:anywhere;font-size:1.125rem;line-height:1.65}.markdown>:first-child{margin-top:0}.markdown>:last-child{margin-bottom:0}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.75rem 0}.markdown ul,.markdown ol{padding-left:1.75rem}.markdown ul{list-style:outside}.markdown ol{list-style:decimal}.markdown li+li{margin-top:.5rem}.markdown blockquote{background:#eef7fa;border-left:.25rem solid #74b9d2;padding:.75rem 1rem}.markdown blockquote>:first-child{margin-top:0}.markdown blockquote>:last-child{margin-bottom:0}.markdown h2,.markdown h3,.markdown h4{color:#174f70;overflow-wrap:anywhere;margin:2.75rem 0 1rem;font-weight:700;line-height:1.25}.markdown h2{font-size:clamp(1.5rem,4vw,2rem)}.markdown h3{font-size:clamp(1.25rem,3vw,1.5rem)}.markdown h4{font-size:1.125rem}.markdown a{color:#006da7;text-underline-offset:.15em;text-decoration:underline .08em}.markdown a:hover{color:#004d79}.markdown a:focus-visible{outline-offset:3px;border-radius:.125rem;outline:2px solid #006da7}.markdown pre{color:#194c68;-moz-tab-size:2;-o-tab-size:2;tab-size:2;white-space:pre;-webkit-overflow-scrolling:touch;background:#edf5f8;border-radius:.25rem;max-width:100%;padding:1.25rem;overflow:auto}.markdown pre code{font-family:Aero Mono,Consolas,monospace;font-size:.9em}.markdown :not(pre)>code{color:#194c68;overflow-wrap:anywhere;background:#edf5f8;border-radius:.2rem;padding:.1em .3em}.markdown img{max-width:100%;height:auto;margin:2rem auto;display:block}.markdown table{border-collapse:collapse;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:2rem 0;display:block;overflow-x:auto}.markdown th,.markdown td{text-align:left;vertical-align:top;border:1px solid #c3dce7;padding:.65rem .85rem}.markdown th{color:#174f70;background:#edf7fa;font-weight:700}.markdown tbody tr:nth-child(2n){background:#f5fafc}@media (width<=640px){.markdown{font-size:1rem;line-height:1.65}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.5rem 0}.markdown pre{padding:1rem}.markdown th,.markdown td{padding:.5rem .65rem}}html.dark .markdown{color:#d9e8f1}html.dark .markdown blockquote{color:#d9e8f1;background:#172f42;border-left-color:#4fb6cc}html.dark .markdown h2,html.dark .markdown h3,html.dark .markdown h4{color:#a8e7f5}html.dark .markdown a{color:#81d9f5}html.dark .markdown a:hover{color:#c2f0ff}html.dark .markdown a:focus-visible{outline-color:#9ceeff;box-shadow:0 0 0 2px #112638}html.dark .markdown pre,html.dark .markdown :not(pre)>code{color:#d3edf5;background:#091a29}html.dark .markdown th,html.dark .markdown td{border-color:#35576b}html.dark .markdown th{color:#edfbff;background:linear-gradient(#2d6d81,#1d4c62 50%,#15394d 52%,#286176)}html.dark .markdown tbody tr:nth-child(2n){background:#172e40}
+</style></head><body id="top"><a href="#contenido" class="skip-link">Skip to content</a><div class="site-frame"><header class="site-header"><div class="header-glass"><div class="site-identity"><a href="/en" class="site-name">Jerome Olvera</a><p class="site-role">Software Engineer</p></div><button type="button" class="theme-toggle" aria-label="Switch to Dark Aero" aria-pressed="false" title="Switch to Dark Aero" data-light-label="Light Aero" data-dark-label="Dark Aero" data-theme-action="Switch to" data-astro-cid-l6lhmie6><svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-l6lhmie6><g class="theme-sun" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" data-astro-cid-l6lhmie6></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" data-astro-cid-l6lhmie6></path></g><path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" data-astro-cid-l6lhmie6></path></svg><span class="theme-toggle-label" data-astro-cid-l6lhmie6>Dark Aero</span></button></div><nav class="site-navigation" aria-label="Main navigation"><a href="/en">Home</a><a href="/en/blog" aria-current="page">Articles</a><a href="https://github.com/jerolan" class="desktop-nav-link">GitHub</a><a href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/" class="desktop-nav-link">LinkedIn</a><a href="https://twitter.com/sediceyerom" class="desktop-nav-link">Twitter</a><a href="/blog/determinacion" lang="es" hreflang="es">Español</a></nav></header><div class="site-layout"><main id="contenido" class="page-content" tabindex="-1"><nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en">Home</a></li><li aria-hidden="true">/</li><li><a href="/en/blog">Articles</a></li><li aria-hidden="true">/</li><li aria-current="page">The most important lessons video games have taught me</li></ol></nav><article class="aero-panel article-panel"><div class="panel-heading">Article</div><div class="article-panel-body"><h1 class="article-heading">The most important lessons video games have taught me</h1><p class="article-meta"><span>Jerome Olvera</span><span aria-hidden="true">·</span><time datetime="2024-05-31">May 31, 2024</time></p><div class="article-content"><figure class="article-cover"><div class="relative aspect-video w-full overflow-hidden"><img src="/images/determinacion.png" alt="Sans reacts to learning that he has defeated you before" loading="lazy" decoding="async" class="object-contain object-center" style="position:absolute;inset:0;width:100%;height:100%"></div><figcaption>Sans reacts to learning that he has defeated you before</figcaption></figure><div class="markdown"><p>Early in my career, discipline and professionalism were not as important to me as they are today. I used to have a lot of trouble finishing things, something I have noticed many engineers in our field struggle with too. More than once, I let people down when it was time to deliver a project. I hadn’t taken it as seriously as they had.</p>
+<p>Software engineers often fall into the “just” trap. We declare that the work is finished, but it “just” needs to be deployed or “just” needs a review. “Just” can actually mean there is still a lot of work to do, and the work is not finished until everything is finished.</p>
+<blockquote>
+<p>Your job isn't done until the job is done – Nike Principles</p>
+</blockquote>
+<p>I also noticed this when I played video games. I would start a new game I had just bought, or buy a game I had long wanted, and once I started it I would spend a couple of hours on it and then abandon it. Wasn't that the game I had wanted to play so badly?</p>
+<p>Then I asked myself: what other things in my work was I allowing this lack of discipline to affect because I did not make finishing them a priority?</p>
+<p>After a period of reflection and learning, I understood how important it is to finish what we start. Only then did projects at work begin to add value, just as I began finishing the games I had wanted to own. One of the most important things I had to confront to change these habits was the anxiety caused by letting down the people who place their trust in you.</p>
+<p>One book that made me think about this was <a href="https://www.amazon.com/Clean-Coder-Conduct-Professional-Programmers/dp/0137081073">“Clean Coder” by Uncle Bob</a>, a collection of anecdotes that teach attitudes a professional should practice. I began developing better soft skills to mediate discussions, learn from others, and empathize with them. One very important lesson is that during a discussion the people around us will try to transfer their individual responsibility for an issue onto you. You need to learn to identify and define the responsibility that belongs to you, avoid taking on responsibilities that do not concern you, and still be a team player who helps others achieve a common good.</p>
+<h2 id="determination">Determination</h2>
+<p>“Undertale” is an RPG with a story you might find in any other game: humans versus monsters, turn-based fights, good and evil, and so on. Yet the game has a particular design. Once you are well into it, you can encounter one of its several endings. Through its mechanics, “Undertale” continually lets you know that it can break the fourth wall and that characters may speak directly to you.</p>
+<blockquote>
+<p>👌︎☜︎⌖✌︎☼︎☜︎ ⚐︎☞︎ ❄︎☟︎☜︎ 💣︎✌︎☠︎ ⌖☟︎⚐︎ 💧︎🚩☜︎✌︎😐︎💧︎ ✋︎☠︎ ☟︎✌︎☠︎👎︎💧︎ - W.D. Gaster</p>
+</blockquote>
+<p>Well into the game, you have to face a very particular character for one of the possible endings. This encounter can be difficult for more casual players to beat. Once you lose and try again and again, the character knows you are there and that you will keep trying until you defeat him.</p>
+<p>Part of the game's mechanics and narrative is that humans have a special characteristic that makes us resilient in the face of adversity. It drives us to try again when things do not go well the first time. After failing several times, at some point you will develop the skills needed to overcome the challenge in front of you. That characteristic is determination.</p>
+<p>People need to work on something meaningful to them to develop this attitude. Collaborating on and completing multiple projects that contribute to your own goal helps you develop determination, making it easier to keep completing increasingly difficult challenges. Working on projects that do not contribute to your personal goal or only serve external goals is a major missed opportunity to develop determination.</p>
+<blockquote>
+<p>Your work is going to fill a large part of your life, and the only way to be truly satisfied is to do what you believe is great work. - Steve Jobs.</p>
+</blockquote>
+<h2 id="part-of-the-journey-is-the-end">Part of the journey is the end</h2>
+<p>When we watch a movie about heroes and villains, good versus evil, we know with great certainty that the good guys will win, justice will prevail, and so on. Why watch these movies in the first place if we already know the ending? In video games, Mario will always save Princess Peach, and Link will always defeat Ganondorf and save Zelda.</p>
+<p>The truth is that we are there for the whole story built in between. We still get a knot in our stomach when everything seems lost. But if we already know the ending from the start, why does it excite us so much? The interesting part of everything we do every day is in each of those days. In the end, one thing is certain: we are all going to die. Whatever we are doing now will always be more important.</p>
+<p>I hate the anxiety social media creates and the way it directs our attention. I hate seeing news that tries to play on my emotions instead of informing me. Media are made to manipulate us and keep us from enjoying all the stories unfolding in front of us every day. I heard the way I try to live my life expressed in a bit from the comedy special <a href="https://www.netflix.com/title/81070659">Ronny Chieng: Asian Comedian Destroys America!</a></p>
+<blockquote>
+<p>It's using the freedoms we have, to help other people who don't have that many freedoms</p>
+</blockquote>
+<p>Focus on your goals, recognize that they are yours, be determined to achieve them, and when you have done so, help other people. Stop polluting yourself on the internet. Stop following every channel that tries to manipulate your emotions more than it tries to inform or entertain you.</p>
+<blockquote>
+<p>Life is what happens when you're busy making other plans - John Lennon</p>
+</blockquote>
+
+<p><a href="https://www.youtube.com/watch?v=HB5KwxPwQj8">Watch the video on YouTube</a>.</p></div></div></div></article></main><aside class="site-sidebar" aria-label="About Jerome and other links"><section class="aero-panel profile-panel"><h2 class="panel-heading">My profile</h2><div class="profile-content"><div class="profile-orb" aria-hidden="true">JO</div><a class="aero-button" href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/">View LinkedIn</a></div></section><section class="aero-panel"><h2 class="panel-heading">Explore</h2><ul class="sidebar-links"><li><a href="/en">Home<img src="/images/aero/oxygen/go-home.png" alt="" width="24" height="24"></a></li><li><a href="/en/blog">All articles</a></li><li><a href="https://github.com/jerolan">GitHub</a></li><li><a href="https://twitter.com/sediceyerom">Twitter</a></li></ul></section><section class="aero-panel panel-green"><h2 class="panel-heading">Hobbies and communities</h2><ul class="sidebar-links"><li><a href="https://www.facebook.com/javascriptmerida/">JavaScript Merida<img src="/images/aero/oxygen/applications-internet.png" alt="" width="24" height="24"></a></li><li><a href="https://www.awayfromjs.dev/">Away from JavaScript</a></li><li><a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a></li></ul></section><section class="aero-panel"><h2 class="panel-heading">Elsewhere</h2><ul class="sidebar-links"><li><a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">React In Theory</a></li><li><a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">Trabajando con Monorepos (Spanish)</a></li></ul></section></aside></div><footer class="site-footer"><div class="footer-top"><p>Jerome Olvera · Personal site</p><a href="#top">Back to top</a></div><p class="resource-credit">Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>. Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.<a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.</p></footer></div></body></html>

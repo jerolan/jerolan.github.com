@@ -1,0 +1,204 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="follow, index"><meta name="theme-color" content="#0875b0"><script>(() => {
+  const key = "dark-mode-enabled";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      return saved === "true" ? "dark" : saved === "false" ? "light" : "system";
+    } catch {
+      return root.dataset.themePreference || "system";
+    }
+  };
+
+  let toggle;
+  function apply(preference) {
+    const dark = preference === "dark" || (preference === "system" && media.matches);
+    root.classList.toggle("dark", dark);
+    root.dataset.themePreference = preference;
+    themeColor.content = dark ? "#091725" : "#0875b0";
+
+    if (toggle) {
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
+      toggle.querySelector(".theme-toggle-label").textContent = label;
+    }
+  }
+
+  const sync = () => apply(readPreference());
+  sync();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.querySelector(".theme-toggle");
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark ? "dark" : "light");
+      try {
+        window.localStorage.setItem(key, String(dark));
+      } catch {
+        // The theme still works for this page when storage is unavailable.
+      }
+    });
+
+    media.addEventListener("change", () => {
+      if (root.dataset.themePreference === "system") sync();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  });
+})();
+</script><title>There is no Clean Architecture | Jerome Olvera</title><meta name="description" content="Contrary to what many associate with Clean Architecture, Robert C. Martin's book isn't limited to the four layers in his famous article, nor does it prescribe a rigid folder structure, aside from a brief discussion in the final chapter."><link rel="canonical" href="https://jerolan.github.io/en/blog/there-is-no-clean-architecture"><link rel="alternate" hreflang="es" href="https://jerolan.github.io/blog/clean-arquitecture"><link rel="alternate" hreflang="en" href="https://jerolan.github.io/en/blog/there-is-no-clean-architecture"><meta property="og:site_name" content="Jerome Olvera"><meta property="og:description" content="Contrary to what many associate with Clean Architecture, Robert C. Martin's book isn't limited to the four layers in his famous article, nor does it prescribe a rigid folder structure, aside from a brief discussion in the final chapter."><meta property="og:image" content="https://jerolan.github.io/images/clean.jpg"><meta name="twitter:title" content="There is no Clean Architecture"><meta name="twitter:description" content="Contrary to what many associate with Clean Architecture, Robert C. Martin's book isn't limited to the four layers in his famous article, nor does it prescribe a rigid folder structure, aside from a brief discussion in the final chapter."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sediceyerom"><script async src="https://www.googletagmanager.com/gtag/js?id=398760427"></script><script>(function(){const analyticsId = "398760427";
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        })();</script><link rel="stylesheet" href="/_astro/Site.BxBowdzw.css"><style>.markdown{color:#244b60;overflow-wrap:anywhere;font-size:1.125rem;line-height:1.65}.markdown>:first-child{margin-top:0}.markdown>:last-child{margin-bottom:0}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.75rem 0}.markdown ul,.markdown ol{padding-left:1.75rem}.markdown ul{list-style:outside}.markdown ol{list-style:decimal}.markdown li+li{margin-top:.5rem}.markdown blockquote{background:#eef7fa;border-left:.25rem solid #74b9d2;padding:.75rem 1rem}.markdown blockquote>:first-child{margin-top:0}.markdown blockquote>:last-child{margin-bottom:0}.markdown h2,.markdown h3,.markdown h4{color:#174f70;overflow-wrap:anywhere;margin:2.75rem 0 1rem;font-weight:700;line-height:1.25}.markdown h2{font-size:clamp(1.5rem,4vw,2rem)}.markdown h3{font-size:clamp(1.25rem,3vw,1.5rem)}.markdown h4{font-size:1.125rem}.markdown a{color:#006da7;text-underline-offset:.15em;text-decoration:underline .08em}.markdown a:hover{color:#004d79}.markdown a:focus-visible{outline-offset:3px;border-radius:.125rem;outline:2px solid #006da7}.markdown pre{color:#194c68;-moz-tab-size:2;-o-tab-size:2;tab-size:2;white-space:pre;-webkit-overflow-scrolling:touch;background:#edf5f8;border-radius:.25rem;max-width:100%;padding:1.25rem;overflow:auto}.markdown pre code{font-family:Aero Mono,Consolas,monospace;font-size:.9em}.markdown :not(pre)>code{color:#194c68;overflow-wrap:anywhere;background:#edf5f8;border-radius:.2rem;padding:.1em .3em}.markdown img{max-width:100%;height:auto;margin:2rem auto;display:block}.markdown table{border-collapse:collapse;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:2rem 0;display:block;overflow-x:auto}.markdown th,.markdown td{text-align:left;vertical-align:top;border:1px solid #c3dce7;padding:.65rem .85rem}.markdown th{color:#174f70;background:#edf7fa;font-weight:700}.markdown tbody tr:nth-child(2n){background:#f5fafc}@media (width<=640px){.markdown{font-size:1rem;line-height:1.65}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.5rem 0}.markdown pre{padding:1rem}.markdown th,.markdown td{padding:.5rem .65rem}}html.dark .markdown{color:#d9e8f1}html.dark .markdown blockquote{color:#d9e8f1;background:#172f42;border-left-color:#4fb6cc}html.dark .markdown h2,html.dark .markdown h3,html.dark .markdown h4{color:#a8e7f5}html.dark .markdown a{color:#81d9f5}html.dark .markdown a:hover{color:#c2f0ff}html.dark .markdown a:focus-visible{outline-color:#9ceeff;box-shadow:0 0 0 2px #112638}html.dark .markdown pre,html.dark .markdown :not(pre)>code{color:#d3edf5;background:#091a29}html.dark .markdown th,html.dark .markdown td{border-color:#35576b}html.dark .markdown th{color:#edfbff;background:linear-gradient(#2d6d81,#1d4c62 50%,#15394d 52%,#286176)}html.dark .markdown tbody tr:nth-child(2n){background:#172e40}
+</style></head><body id="top"><a href="#contenido" class="skip-link">Skip to content</a><div class="site-frame"><header class="site-header"><div class="header-glass"><div class="site-identity"><a href="/en" class="site-name">Jerome Olvera</a><p class="site-role">Software Engineer</p></div><button type="button" class="theme-toggle" aria-label="Switch to Dark Aero" aria-pressed="false" title="Switch to Dark Aero" data-light-label="Light Aero" data-dark-label="Dark Aero" data-theme-action="Switch to" data-astro-cid-l6lhmie6><svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-l6lhmie6><g class="theme-sun" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" data-astro-cid-l6lhmie6></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" data-astro-cid-l6lhmie6></path></g><path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" data-astro-cid-l6lhmie6></path></svg><span class="theme-toggle-label" data-astro-cid-l6lhmie6>Dark Aero</span></button></div><nav class="site-navigation" aria-label="Main navigation"><a href="/en">Home</a><a href="/en/blog" aria-current="page">Articles</a><a href="https://github.com/jerolan" class="desktop-nav-link">GitHub</a><a href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/" class="desktop-nav-link">LinkedIn</a><a href="https://twitter.com/sediceyerom" class="desktop-nav-link">Twitter</a><a href="/blog/clean-arquitecture" lang="es" hreflang="es">Español</a></nav></header><div class="site-layout"><main id="contenido" class="page-content" tabindex="-1"><nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en">Home</a></li><li aria-hidden="true">/</li><li><a href="/en/blog">Articles</a></li><li aria-hidden="true">/</li><li aria-current="page">There is no Clean Architecture</li></ol></nav><article class="aero-panel article-panel"><div class="panel-heading">Article</div><div class="article-panel-body"><h1 class="article-heading">There is no Clean Architecture</h1><p class="article-meta"><span>Jerome Olvera</span><span aria-hidden="true">·</span><time datetime="2023-11-09">Nov 9, 2023</time></p><div class="article-content"><figure class="article-cover"><div class="relative aspect-video w-full overflow-hidden"><img src="/images/clean.jpg" alt="A Simpsons meme reads, I'll be honest with you, dev. There is no Clean Architecture." loading="lazy" decoding="async" class="object-contain object-center" style="position:absolute;inset:0;width:100%;height:100%"></div><figcaption>A Simpsons meme reads, I&#39;ll be honest with you, dev. There is no Clean Architecture.</figcaption></figure><div class="markdown"><p>Clean Architecture has become such an essential topic in conversations about software development best practices that it's almost impossible to attend a technical interview or read a discussion thread without encountering it. It's a term that promises us a programming holy grail: separation, maintainability, and software that not only works well but is also a joy to work with.</p>
+<p>When I first immersed myself in the world of Clean Architecture, I followed a path many engineers take. I searched YouTube, blogs, and so on. Like many others, my first point of reference was its original article on the Clean Code Blog.</p>
+<p>When conversations about Clean Architecture start with the following diagram, we know we aren't heading in a good direction:</p>
+<p><img src="https://blog.cleancoder.com/uncle-bob/images/2012-08-13-the-clean-architecture/CleanArchitecture.jpg" alt="Clean Architecture diagram"></p>
+<p>This article focuses mainly on understanding what the elements presented in Uncle Bob's article refer to and contrasting them with what the book <em>Clean Architecture</em> tells us.</p>
+<p>Following one of the examples we might find in these internet blogs, we encounter something like this:</p>
+<pre><code><span><span>- src</span></span>
+<span><span>- - application</span></span>
+<span><span>- - domain</span></span>
+<span><span>- - infrastructure</span></span>
+<span><span>- - interfaces</span></span></code></pre>
+<p>The problem is that this is merely an example. It doesn't mean your application, or every application, should look like this. In fact, Uncle Bob's own blog tells us:</p>
+<blockquote>
+<p>Only Four Circles? No, the circles are schematic. You may find that you need more than just these four. There’s no rule that says you must always have just these four. However, The Dependency Rule always applies.</p>
+</blockquote>
+<h2 id="what-is-clean-architecture-the-book-about">What is <em>Clean Architecture</em>, the book, about?</h2>
+<p>Contrary to what many associate with Clean Architecture, Robert C. Martin's book isn't limited to the four layers proposed in his famous article, nor does it focus on a rigid prescription for folder structure, aside from a brief discussion in the final chapter.</p>
+<p>The book begins by establishing a framework for understanding "Architecture and Design" and warns about the risks of failing to invest in good design. Here, the author argues convincingly that maintenance and development costs can skyrocket over time if the architecture isn't sound from the beginning.</p>
+<p>On programming paradigms, Martin takes us on a journey that emphasizes how software is usually a combination of several paradigms, rather than dogmatically choosing one over another.</p>
+<p>Above all, the book is a treatise on principles, from SOLID principles to principles of Components, Architecture, and Layers, culminating in a discussion of common design patterns that serve what might be considered the heart of Clean Architecture: <em>The Dependency Rule</em>.</p>
+<h2 id="the-dependency-rule-and-the-true-essence-of-clean-architecture">The Dependency Rule and the true essence of Clean Architecture</h2>
+<p>If I could briefly illustrate the essence of Clean Architecture in a code example, it would look something like this:</p>
+<pre><code><span><span>import</span><span> React, { useReducer, useCallback, FormEvent } </span><span>from</span><span> "react"</span><span>;</span></span>
+<span></span>
+<span><span>// This interface represents the contract for the business logic layer.</span></span>
+<span><span>// It defines the application's specific business rule for creating a user.</span></span>
+<span><span>interface</span><span> ICreateUserService</span><span> {</span></span>
+<span><span>  (</span><span>data</span><span>:</span><span> { </span><span>name</span><span>:</span><span> string</span><span>; </span><span>email</span><span>:</span><span> string</span><span> })</span><span>:</span><span> Promise</span><span>&#x3C;</span><span>void</span><span>>;</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span>// This hook represents the implementation of the use case.</span></span>
+<span><span>// Ideally it should be in a separate file and could be improved</span></span>
+<span><span>// by injecting dependencies that make the actual network requests,</span></span>
+<span><span>// making it more adaptable to changes in external services.</span></span>
+<span><span>function</span><span> useCreateUserService</span><span>()</span><span>:</span><span> ICreateUserService</span><span> {</span></span>
+<span><span>  const</span><span> execute</span><span> =</span><span> useCallback</span><span>(</span><span>async</span><span> ({ </span><span>name</span><span>, </span><span>email</span><span> }) </span><span>=></span><span> {</span></span>
+<span><span>    // This is where you would normally interact with an external service,</span></span>
+<span><span>    // such as an API. The API interaction should be extracted into a</span></span>
+<span><span>    // separate module to follow the Dependency Inversion Principle.</span></span>
+<span><span>    await</span><span> new</span><span> Promise</span><span>((</span><span>resolve</span><span>) </span><span>=></span><span> setTimeout</span><span>(resolve, </span><span>2000</span><span>));</span></span>
+<span><span>    console.</span><span>debug</span><span>(</span><span>`User created: ${</span><span>name</span><span>} (${</span><span>email</span><span>})`</span><span>);</span></span>
+<span><span>  }, []);</span></span>
+<span></span>
+<span><span>  return</span><span> execute;</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span>// This represents the initial state of the form and should be self-explanatory.</span></span>
+<span><span>const</span><span> initialState</span><span> =</span><span> {</span></span>
+<span><span>  name: </span><span>""</span><span>,</span></span>
+<span><span>  email: </span><span>""</span><span>,</span></span>
+<span><span>  loading: </span><span>false</span><span>,</span></span>
+<span><span>};</span></span>
+<span></span>
+<span><span>type</span><span> State</span><span> =</span><span> typeof</span><span> initialState;</span></span>
+<span></span>
+<span><span>type</span><span> Action</span><span> =</span><span> {</span></span>
+<span><span>  type</span><span>:</span><span> "SET_NAME"</span><span> |</span><span> "SET_EMAIL"</span><span> |</span><span> "SET_LOADING"</span><span> |</span><span> "RESET_FORM"</span><span>;</span></span>
+<span><span>  payload</span><span>?:</span><span> Partial</span><span>&#x3C;</span><span>State</span><span>>;</span></span>
+<span><span>};</span></span>
+<span></span>
+<span><span>function</span><span> reducer</span><span>(</span><span>state</span><span>:</span><span> State</span><span>, </span><span>action</span><span>:</span><span> Action</span><span>)</span><span>:</span><span> State</span><span> {</span></span>
+<span><span>  switch</span><span> (action.type) {</span></span>
+<span><span>    case</span><span> "SET_NAME"</span><span>:</span></span>
+<span><span>      return</span><span> { </span><span>...</span><span>state, name: action.payload</span><span>!</span><span>.name</span><span>!</span><span> };</span></span>
+<span><span>    case</span><span> "SET_EMAIL"</span><span>:</span></span>
+<span><span>      return</span><span> { </span><span>...</span><span>state, email: action.payload</span><span>!</span><span>.email</span><span>!</span><span> };</span></span>
+<span><span>    case</span><span> "SET_LOADING"</span><span>:</span></span>
+<span><span>      return</span><span> { </span><span>...</span><span>state, loading: action.payload</span><span>!</span><span>.loading</span><span>!</span><span> };</span></span>
+<span><span>    case</span><span> "RESET_FORM"</span><span>:</span></span>
+<span><span>      return</span><span> initialState;</span></span>
+<span><span>    default</span><span>:</span></span>
+<span><span>      return</span><span> state;</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span>// This component represents part of the UI layer.</span></span>
+<span><span>// It should be responsible only for rendering and delegating user interactions</span></span>
+<span><span>// to the use cases/business rules.</span></span>
+<span><span>function</span><span> UserForm</span><span>({ </span><span>createUser</span><span> }</span><span>:</span><span> { </span><span>createUser</span><span>:</span><span> ICreateUserService</span><span> }) {</span></span>
+<span><span>  const</span><span> [</span><span>state</span><span>, </span><span>dispatch</span><span>] </span><span>=</span><span> useReducer</span><span>(reducer, initialState);</span></span>
+<span></span>
+<span><span>  // This callback represents the user's interaction with the form.</span></span>
+<span><span>  // It could be extracted into a separate component to follow the Single Responsibility Principle.</span></span>
+<span><span>  const</span><span> handleSubmit</span><span> =</span><span> useCallback</span><span>(</span></span>
+<span><span>    async</span><span> (</span><span>e</span><span>:</span><span> FormEvent</span><span>) </span><span>=></span><span> {</span></span>
+<span><span>      e.</span><span>preventDefault</span><span>();</span></span>
+<span><span>      dispatch</span><span>({ type: </span><span>"SET_LOADING"</span><span>, payload: { loading: </span><span>true</span><span> } });</span></span>
+<span><span>      try</span><span> {</span></span>
+<span><span>        await</span><span> createUser</span><span>({ name: state.name, email: state.email });</span></span>
+<span><span>        dispatch</span><span>({ type: </span><span>"RESET_FORM"</span><span> });</span></span>
+<span><span>      } </span><span>finally</span><span> {</span></span>
+<span><span>        dispatch</span><span>({ type: </span><span>"SET_LOADING"</span><span>, payload: { loading: </span><span>false</span><span> } });</span></span>
+<span><span>      }</span></span>
+<span><span>    },</span></span>
+<span><span>    [createUser, state],</span></span>
+<span><span>  );</span></span>
+<span></span>
+<span><span>  // The form elements should be extracted into separate components</span></span>
+<span><span>  // to follow the Single Responsibility Principle.</span></span>
+<span><span>  return</span><span> (</span></span>
+<span><span>    &#x3C;</span><span>form onSubmit</span><span>=</span><span>{handleSubmit}</span><span>></span></span>
+<span><span>      &#x3C;</span><span>input</span></span>
+<span><span>        placeholder</span><span>=</span><span>"name"</span></span>
+<span><span>        type</span><span>=</span><span>"text"</span></span>
+<span><span>        value</span><span>=</span><span>{state.name}</span></span>
+<span><span>        onChange</span><span>=</span><span>{(e) =></span></span>
+<span><span>          dispatch</span><span>({ </span><span>type</span><span>: </span><span>"SET_NAME"</span><span>, </span><span>payload</span><span>: { </span><span>name</span><span>: </span><span>e</span><span>.</span><span>target</span><span>.</span><span>value</span><span> } })</span></span>
+<span><span>        }</span></span>
+<span><span>      /></span></span>
+<span><span>      &#x3C;</span><span>br </span><span>/></span></span>
+<span><span>      &#x3C;</span><span>input</span></span>
+<span><span>        placeholder</span><span>=</span><span>"email"</span></span>
+<span><span>        type</span><span>=</span><span>"email"</span></span>
+<span><span>        value</span><span>=</span><span>{state.email}</span></span>
+<span><span>        onChange</span><span>=</span><span>{(e) =></span></span>
+<span><span>          dispatch</span><span>({ </span><span>type</span><span>: </span><span>"SET_EMAIL"</span><span>, </span><span>payload</span><span>: { </span><span>name</span><span>: </span><span>e</span><span>.</span><span>target</span><span>.</span><span>value</span><span> } })</span></span>
+<span><span>        }</span></span>
+<span><span>      /></span></span>
+<span><span>      &#x3C;</span><span>br </span><span>/></span></span>
+<span><span>      &#x3C;</span><span>button disabled</span><span>=</span><span>{state.loading} type</span><span>=</span><span>"submit"</span><span>></span></span>
+<span><span>        Create </span><span>User</span></span>
+<span><span>      &#x3C;/</span><span>button</span><span>></span></span>
+<span><span>    &#x3C;/</span><span>form</span><span>></span></span>
+<span><span>  );</span></span>
+<span><span>}</span></span>
+<span></span>
+<span><span>// The App component is part of the outermost layer that composes the UI with the use cases.</span></span>
+<span><span>export</span><span> default</span><span> function</span><span> App</span><span>() {</span></span>
+<span><span>  const</span><span> createUser</span><span> =</span><span> useCreateUserService</span><span>();</span></span>
+<span><span>  return</span><span> &#x3C;</span><span>UserForm</span><span> createUser</span><span>={</span><span>createUser</span><span>} />;</span></span>
+<span><span>}</span></span>
+<span></span></code></pre>
+<p>The code satisfies Clean Architecture because of the following:</p>
+<p>Separation of concerns: The code tries to separate responsibilities by dividing the logic into functions and components. The ICreateUserService interface defines a contract for user creation, and the useCreateUserService hook implements this logic. This is consistent with Clean Architecture principles that separate business rules from the UI.</p>
+<p>The Dependency Rule: The Dependency Rule states that dependencies should point inward, from outer layers (such as the UI) toward inner layers (such as business logic and data). In the code provided, the UserForm component depends on ICreateUserService, which is a good example of dependency inversion and separation between the UI and business logic.</p>
+<p>SOLID principles: The Dependency Inversion Principle (the D in SOLID) is present in the ICreateUserService interface.</p>
+<h2 id="in-conclusion">In conclusion</h2>
+<p>As <a href="https://medium.com/javascript-scene/composing-software-an-introduction-27b72500d6ea">Eric Eliot's <em>Composing Software</em></a> says, composition is the essence of programming. The example we saw comes down to applying simple composition in React. All the principles and rules that make up architecture share the same origin as programming itself, and the Dependency Rule is just an alias for composition.</p>
+<p>The design and architecture process isn't based on following an example or a guide to MVC, MVP, MVVM, and so on. It's based on understanding the principles and rules that give you tools and design patterns, and applying them in a way that fits your problem. There is no defined structure called "Clean Architecture" from Uncle Bob. Uncle Bob only gave us a guide to the principles and rules he uses to design software, which you can use to design yours.</p>
+<p>Another reference I really like on separation into layers is <a href="https://www.gobeyond.dev/packages-as-layers/">Packages as layers, not groups</a>.</p></div></div></div></article></main><aside class="site-sidebar" aria-label="About Jerome and other links"><section class="aero-panel profile-panel"><h2 class="panel-heading">My profile</h2><div class="profile-content"><div class="profile-orb" aria-hidden="true">JO</div><a class="aero-button" href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/">View LinkedIn</a></div></section><section class="aero-panel"><h2 class="panel-heading">Explore</h2><ul class="sidebar-links"><li><a href="/en">Home<img src="/images/aero/oxygen/go-home.png" alt="" width="24" height="24"></a></li><li><a href="/en/blog">All articles</a></li><li><a href="https://github.com/jerolan">GitHub</a></li><li><a href="https://twitter.com/sediceyerom">Twitter</a></li></ul></section><section class="aero-panel panel-green"><h2 class="panel-heading">Hobbies and communities</h2><ul class="sidebar-links"><li><a href="https://www.facebook.com/javascriptmerida/">JavaScript Merida<img src="/images/aero/oxygen/applications-internet.png" alt="" width="24" height="24"></a></li><li><a href="https://www.awayfromjs.dev/">Away from JavaScript</a></li><li><a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a></li></ul></section><section class="aero-panel"><h2 class="panel-heading">Elsewhere</h2><ul class="sidebar-links"><li><a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">React In Theory</a></li><li><a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">Trabajando con Monorepos (Spanish)</a></li></ul></section></aside></div><footer class="site-footer"><div class="footer-top"><p>Jerome Olvera · Personal site</p><a href="#top">Back to top</a></div><p class="resource-credit">Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>. Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.<a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.</p></footer></div></body></html>

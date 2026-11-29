@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="follow, index"><meta name="theme-color" content="#0875b0"><script>(() => {
+  const key = "dark-mode-enabled";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      return saved === "true" ? "dark" : saved === "false" ? "light" : "system";
+    } catch {
+      return root.dataset.themePreference || "system";
+    }
+  };
+
+  let toggle;
+  function apply(preference) {
+    const dark = preference === "dark" || (preference === "system" && media.matches);
+    root.classList.toggle("dark", dark);
+    root.dataset.themePreference = preference;
+    themeColor.content = dark ? "#091725" : "#0875b0";
+
+    if (toggle) {
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
+      toggle.querySelector(".theme-toggle-label").textContent = label;
+    }
+  }
+
+  const sync = () => apply(readPreference());
+  sync();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.querySelector(".theme-toggle");
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark ? "dark" : "light");
+      try {
+        window.localStorage.setItem(key, String(dark));
+      } catch {
+        // The theme still works for this page when storage is unavailable.
+      }
+    });
+
+    media.addEventListener("change", () => {
+      if (root.dataset.themePreference === "system") sync();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  });
+})();
+</script><title>Soft Skills for Engineers | Jerome Olvera</title><meta name="description" content="Techniques for improving communication, project management, and problem-solving."><link rel="canonical" href="https://jerolan.github.io/en/blog/soft-skills-for-engineers"><link rel="alternate" hreflang="es" href="https://jerolan.github.io/blog/soft-skills"><link rel="alternate" hreflang="en" href="https://jerolan.github.io/en/blog/soft-skills-for-engineers"><meta property="og:site_name" content="Jerome Olvera"><meta property="og:description" content="Techniques for improving communication, project management, and problem-solving."><meta property="og:image" content="https://jerolan.github.io/images/softskils.jpg"><meta name="twitter:title" content="Soft Skills for Engineers"><meta name="twitter:description" content="Techniques for improving communication, project management, and problem-solving."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sediceyerom"><script async src="https://www.googletagmanager.com/gtag/js?id=398760427"></script><script>(function(){const analyticsId = "398760427";
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        })();</script><link rel="stylesheet" href="/_astro/Site.BxBowdzw.css"><style>.markdown{color:#244b60;overflow-wrap:anywhere;font-size:1.125rem;line-height:1.65}.markdown>:first-child{margin-top:0}.markdown>:last-child{margin-bottom:0}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.75rem 0}.markdown ul,.markdown ol{padding-left:1.75rem}.markdown ul{list-style:outside}.markdown ol{list-style:decimal}.markdown li+li{margin-top:.5rem}.markdown blockquote{background:#eef7fa;border-left:.25rem solid #74b9d2;padding:.75rem 1rem}.markdown blockquote>:first-child{margin-top:0}.markdown blockquote>:last-child{margin-bottom:0}.markdown h2,.markdown h3,.markdown h4{color:#174f70;overflow-wrap:anywhere;margin:2.75rem 0 1rem;font-weight:700;line-height:1.25}.markdown h2{font-size:clamp(1.5rem,4vw,2rem)}.markdown h3{font-size:clamp(1.25rem,3vw,1.5rem)}.markdown h4{font-size:1.125rem}.markdown a{color:#006da7;text-underline-offset:.15em;text-decoration:underline .08em}.markdown a:hover{color:#004d79}.markdown a:focus-visible{outline-offset:3px;border-radius:.125rem;outline:2px solid #006da7}.markdown pre{color:#194c68;-moz-tab-size:2;-o-tab-size:2;tab-size:2;white-space:pre;-webkit-overflow-scrolling:touch;background:#edf5f8;border-radius:.25rem;max-width:100%;padding:1.25rem;overflow:auto}.markdown pre code{font-family:Aero Mono,Consolas,monospace;font-size:.9em}.markdown :not(pre)>code{color:#194c68;overflow-wrap:anywhere;background:#edf5f8;border-radius:.2rem;padding:.1em .3em}.markdown img{max-width:100%;height:auto;margin:2rem auto;display:block}.markdown table{border-collapse:collapse;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:2rem 0;display:block;overflow-x:auto}.markdown th,.markdown td{text-align:left;vertical-align:top;border:1px solid #c3dce7;padding:.65rem .85rem}.markdown th{color:#174f70;background:#edf7fa;font-weight:700}.markdown tbody tr:nth-child(2n){background:#f5fafc}@media (width<=640px){.markdown{font-size:1rem;line-height:1.65}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.5rem 0}.markdown pre{padding:1rem}.markdown th,.markdown td{padding:.5rem .65rem}}html.dark .markdown{color:#d9e8f1}html.dark .markdown blockquote{color:#d9e8f1;background:#172f42;border-left-color:#4fb6cc}html.dark .markdown h2,html.dark .markdown h3,html.dark .markdown h4{color:#a8e7f5}html.dark .markdown a{color:#81d9f5}html.dark .markdown a:hover{color:#c2f0ff}html.dark .markdown a:focus-visible{outline-color:#9ceeff;box-shadow:0 0 0 2px #112638}html.dark .markdown pre,html.dark .markdown :not(pre)>code{color:#d3edf5;background:#091a29}html.dark .markdown th,html.dark .markdown td{border-color:#35576b}html.dark .markdown th{color:#edfbff;background:linear-gradient(#2d6d81,#1d4c62 50%,#15394d 52%,#286176)}html.dark .markdown tbody tr:nth-child(2n){background:#172e40}
+</style></head><body id="top"><a href="#contenido" class="skip-link">Skip to content</a><div class="site-frame"><header class="site-header"><div class="header-glass"><div class="site-identity"><a href="/en" class="site-name">Jerome Olvera</a><p class="site-role">Software Engineer</p></div><button type="button" class="theme-toggle" aria-label="Switch to Dark Aero" aria-pressed="false" title="Switch to Dark Aero" data-light-label="Light Aero" data-dark-label="Dark Aero" data-theme-action="Switch to" data-astro-cid-l6lhmie6><svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-l6lhmie6><g class="theme-sun" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" data-astro-cid-l6lhmie6></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" data-astro-cid-l6lhmie6></path></g><path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" data-astro-cid-l6lhmie6></path></svg><span class="theme-toggle-label" data-astro-cid-l6lhmie6>Dark Aero</span></button></div><nav class="site-navigation" aria-label="Main navigation"><a href="/en">Home</a><a href="/en/blog" aria-current="page">Articles</a><a href="https://github.com/jerolan" class="desktop-nav-link">GitHub</a><a href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/" class="desktop-nav-link">LinkedIn</a><a href="https://twitter.com/sediceyerom" class="desktop-nav-link">Twitter</a><a href="/blog/soft-skills" lang="es" hreflang="es">Español</a></nav></header><div class="site-layout"><main id="contenido" class="page-content" tabindex="-1"><nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en">Home</a></li><li aria-hidden="true">/</li><li><a href="/en/blog">Articles</a></li><li aria-hidden="true">/</li><li aria-current="page">Soft Skills for Engineers</li></ol></nav><article class="aero-panel article-panel"><div class="panel-heading">Article</div><div class="article-panel-body"><h1 class="article-heading">Soft Skills for Engineers</h1><p class="article-meta"><span>Jerome Olvera</span><span aria-hidden="true">·</span><time datetime="2023-09-30">Sep 30, 2023</time></p><div class="article-content"><figure class="article-cover"><div class="relative aspect-video w-full overflow-hidden"><img src="/images/softskils.jpg" alt="Silhouettes of a group gathered outdoors at dusk. Photo by Papaioannou Kostas on Unsplash." loading="lazy" decoding="async" class="object-contain object-center" style="position:absolute;inset:0;width:100%;height:100%"></div><figcaption>Silhouettes of a group gathered outdoors at dusk. Photo by Papaioannou Kostas on Unsplash.</figcaption></figure><div class="markdown"><p>The purpose of this presentation is not just to talk about generic soft skills like leadership or communication, or to emphasize their importance at work. Instead, I want to focus on specific techniques and everyday situations we all face, and how we can navigate them.</p>
+<p>I’m an introvert. It’s just how I’m wired. What’s helped me grow professionally is learning specific techniques for getting past the things I tend to get stuck on.</p>
+<h2 id="how-do-we-communicate">How do we communicate?</h2>
+<p>My first steps in programming were motivated by events like hackathons and Startup Weekends, where I wanted to meet people with interests similar to mine. At these events, there was a strong emphasis on how to present an idea, or "the pitch." That is where I learned to create clear, direct presentations.</p>
+<p>I think back to the norm among my teachers, who used to show long presentations filled with tiny text we had to copy word for word. If I can read faster than you can speak, or review the information later, why would I need to pay attention to you in the first place?</p>
+<p>A silent classroom, everyone copying, or sometimes the teacher reading what was already written on the slides. It is striking how this style of presentation loses the audience in the first few minutes and how little of the material is retained. Although I always heard, "Anyone who wants to learn will learn," it’s the presenter’s job to hold people’s attention and help them understand the material. Simply asking "Any questions?" and hearing a chorus of "No" is not enough to confirm that anyone learned.</p>
+<p>The same effect occurs in calls and meetings. The slightest lapse by the presenter can lose the audience's attention in minutes. In demos, loading or waiting times can distract participants, and it is our responsibility to keep the conversation flowing.</p>
+<p>When something goes wrong, having a recovery plan is crucial. If something gets stuck or takes longer than expected, have a backup ready to keep the attention of the people watching.</p>
+<p>Staying focused on the subject without rambling ensures everyone in the session can follow the conversation. If we decide to explore new ideas as a way of diverging, we must always "converge" afterward, define boundaries, and reach a conclusion.</p>
+<p>For example, when we <a href="https://basecamp.com/shapeup">shape</a> work, we tend to diverge into multiple ideas, exploring all the functionality: sending a new email for this error case, or automating how we import users to make that process more efficient. It is fine to give all these ideas a chance, but we need to conclude with something like this:</p>
+<blockquote>
+<p>Given the time or effort we want to invest in solving this problem, we will focus on delivering [the truly core feature] for the next sprint, and then revisit whether the other alternatives become viable.</p>
+</blockquote>
+<p>...It is important to write down the other ideas.</p>
+<p>During a presentation, it is also crucial to know your audience and use appropriate language to keep their attention. You can lose a stakeholder’s attention the moment you say:</p>
+<blockquote>
+<p>"To deliver this functionality, we need to optimize this process and refactor the functions that let us scale the stored procedures, blah, blah, blah."</p>
+</blockquote>
+<p>Is it our stakeholder's responsibility to know our field? No, it is our responsibility to know the business.</p>
+<h2 id="how-do-we-lead">How do we lead?</h2>
+<p>In organizations, we often face many bad sessions. What defines a bad session? No clear person responsible for it, many people in the "back seat" (not participating), no clear goal (we come to solve one problem and end up discussing how we would like to solve 99 others), and no concrete follow-up actions.</p>
+<p>In these situations, my recommendation is this: if there is no clear person in charge, even if there is an organizer, consider what actions you can take to direct the audience's attention toward a clear goal.</p>
+<p>Define a goal: "What do we want to get out of this session?" and work toward it. Sessions intended mainly to solve or define a problem often drift toward the need for heroic acts or coordinating multiple teams to tackle a massive problem. It is true that those big actions may be necessary to solve a big problem. But the most important actions are the ones that happen now, not in 3, 5, or 10 years. The solutions that bring us closer to our goals are those we can agree to address effectively in the short or medium term while continuing to make progress.</p>
+<p>I am a fan of lists and would probably be lost without my reminders list. My approach to daily tasks is to list them, prioritize them, and follow the list. My to-do list tends to expand and contract dynamically throughout the day as complex tasks are broken down into smaller ones. The only tasks that really let me move forward are those scoped tightly enough to complete. I do not know, maybe if I only had one task called "Do the Project," I would probably never take a firm, concrete step toward "Doing the Project."</p>
+<p>Overly ambitious tasks, on the other hand, produce two common effects. One is the fatigue of trying to manage something so ambitious and the feeling that you are not making progress toward a solution. The solution you needed might have been more direct, but the ambition to find "The Solution" caused you to get lost along the way. The second common effect is that, when you begin to properly scope an ambitious solution, continuously delivering value and basically making the business work, you realize that perhaps "The Solution" was not even that crucial, and the whole project ends up somewhere very different from "The Solution."</p>
+<h2 id="how-do-we-solve-problems">How do we solve problems?</h2>
+<p>We all have interests we want to protect and people we report to, and nobody wants to be blamed. Bad sessions are often characterized by dynamics like these: "How do I get <strong>you</strong> to do what <strong>I</strong> need to accomplish?" while someone else is thinking, "If I do what <strong>you</strong> want me to do, I will not be able to do what <strong>I</strong> need to do."</p>
+<p>That is normal. In cross-functional roles, we have naturally adversarial roles, but our responsibility always lies in finding the best possible solution that benefits both sides.</p>
+<p>From "Shark Tank" I learned that when one person wins a negotiation, the other inevitably loses, so we should always look for an arrangement that gives both parties a reason to be interested. Otherwise, you won’t want to work with me and I won’t want to work with you. That is when teams as a whole lose, because when one team member loses, everyone else is inevitably affected too.</p>
+<p>It is therefore crucial to be resilient when facing problems. When things begin to go off the rails in a session, there are only two things to do: if the people involved are resilient enough, bring the session back to its goal and call it out: "Where are we trying to get to? Let's list the actions and carry them out." On the other hand, if people are not resilient enough, it is best to end the session.</p>
+<p>Many sessions could end in 30 minutes with the question, "What do you need, and how can I help?" Those simple words contain the intention to solve the problem, the importance of creating concrete actions and assigning responsibility, and the act of taking ownership.</p>
+<h2 id="in-conclusion">In conclusion</h2>
+<p>The points we covered in this session outline everyday techniques that we as individual contributors can carry out, which will inevitably have a positive effect on the sessions in which we participate.</p>
+<p>Actively identifying these patterns and behaviors in people helps us identify simple actions that completely change the direction of every session we participate in.</p>
+<h2 id="some-references">Some references</h2>
+<ul>
+<li><a href="https://staffeng.com/guides/">Staffeng</a></li>
+<li><a href="https://www.amazon.com/Clean-Coder-Conduct-Professional-Programmers/dp/0137081073">The Clean Coder: A Code of Conduct for Professional Programmers</a></li>
+<li><a href="https://guykawasaki.com/the-only-10-slides-you-need-in-your-pitch/">The Only 10 Slides You Need in Your Pitch</a></li>
+</ul></div></div></div></article></main><aside class="site-sidebar" aria-label="About Jerome and other links"><section class="aero-panel profile-panel"><h2 class="panel-heading">My profile</h2><div class="profile-content"><div class="profile-orb" aria-hidden="true">JO</div><a class="aero-button" href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/">View LinkedIn</a></div></section><section class="aero-panel"><h2 class="panel-heading">Explore</h2><ul class="sidebar-links"><li><a href="/en">Home<img src="/images/aero/oxygen/go-home.png" alt="" width="24" height="24"></a></li><li><a href="/en/blog">All articles</a></li><li><a href="https://github.com/jerolan">GitHub</a></li><li><a href="https://twitter.com/sediceyerom">Twitter</a></li></ul></section><section class="aero-panel panel-green"><h2 class="panel-heading">Hobbies and communities</h2><ul class="sidebar-links"><li><a href="https://www.facebook.com/javascriptmerida/">JavaScript Merida<img src="/images/aero/oxygen/applications-internet.png" alt="" width="24" height="24"></a></li><li><a href="https://www.awayfromjs.dev/">Away from JavaScript</a></li><li><a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a></li></ul></section><section class="aero-panel"><h2 class="panel-heading">Elsewhere</h2><ul class="sidebar-links"><li><a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">React In Theory</a></li><li><a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">Trabajando con Monorepos (Spanish)</a></li></ul></section></aside></div><footer class="site-footer"><div class="footer-top"><p>Jerome Olvera · Personal site</p><a href="#top">Back to top</a></div><p class="resource-credit">Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>. Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.<a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.</p></footer></div></body></html>

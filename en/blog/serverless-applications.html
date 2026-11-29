@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="follow, index"><meta name="theme-color" content="#0875b0"><script>(() => {
+  const key = "dark-mode-enabled";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      return saved === "true" ? "dark" : saved === "false" ? "light" : "system";
+    } catch {
+      return root.dataset.themePreference || "system";
+    }
+  };
+
+  let toggle;
+  function apply(preference) {
+    const dark = preference === "dark" || (preference === "system" && media.matches);
+    root.classList.toggle("dark", dark);
+    root.dataset.themePreference = preference;
+    themeColor.content = dark ? "#091725" : "#0875b0";
+
+    if (toggle) {
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
+      toggle.querySelector(".theme-toggle-label").textContent = label;
+    }
+  }
+
+  const sync = () => apply(readPreference());
+  sync();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.querySelector(".theme-toggle");
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark ? "dark" : "light");
+      try {
+        window.localStorage.setItem(key, String(dark));
+      } catch {
+        // The theme still works for this page when storage is unavailable.
+      }
+    });
+
+    media.addEventListener("change", () => {
+      if (root.dataset.themePreference === "system") sync();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  });
+})();
+</script><title>Serverless Applications | Jerome Olvera</title><meta name="description" content="Serverless is an approach to cloud application development in which developers focus on writing individual functions that run in response to specific events."><link rel="canonical" href="https://jerolan.github.io/en/blog/serverless-applications"><link rel="alternate" hreflang="es" href="https://jerolan.github.io/blog/serverless"><link rel="alternate" hreflang="en" href="https://jerolan.github.io/en/blog/serverless-applications"><meta property="og:site_name" content="Jerome Olvera"><meta property="og:description" content="Serverless is an approach to cloud application development in which developers focus on writing individual functions that run in response to specific events."><meta property="og:image" content="https://jerolan.github.io/images/serverless.jpg"><meta name="twitter:title" content="Serverless Applications"><meta name="twitter:description" content="Serverless is an approach to cloud application development in which developers focus on writing individual functions that run in response to specific events."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sediceyerom"><script async src="https://www.googletagmanager.com/gtag/js?id=398760427"></script><script>(function(){const analyticsId = "398760427";
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        })();</script><link rel="stylesheet" href="/_astro/Site.BxBowdzw.css"><style>.markdown{color:#244b60;overflow-wrap:anywhere;font-size:1.125rem;line-height:1.65}.markdown>:first-child{margin-top:0}.markdown>:last-child{margin-bottom:0}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.75rem 0}.markdown ul,.markdown ol{padding-left:1.75rem}.markdown ul{list-style:outside}.markdown ol{list-style:decimal}.markdown li+li{margin-top:.5rem}.markdown blockquote{background:#eef7fa;border-left:.25rem solid #74b9d2;padding:.75rem 1rem}.markdown blockquote>:first-child{margin-top:0}.markdown blockquote>:last-child{margin-bottom:0}.markdown h2,.markdown h3,.markdown h4{color:#174f70;overflow-wrap:anywhere;margin:2.75rem 0 1rem;font-weight:700;line-height:1.25}.markdown h2{font-size:clamp(1.5rem,4vw,2rem)}.markdown h3{font-size:clamp(1.25rem,3vw,1.5rem)}.markdown h4{font-size:1.125rem}.markdown a{color:#006da7;text-underline-offset:.15em;text-decoration:underline .08em}.markdown a:hover{color:#004d79}.markdown a:focus-visible{outline-offset:3px;border-radius:.125rem;outline:2px solid #006da7}.markdown pre{color:#194c68;-moz-tab-size:2;-o-tab-size:2;tab-size:2;white-space:pre;-webkit-overflow-scrolling:touch;background:#edf5f8;border-radius:.25rem;max-width:100%;padding:1.25rem;overflow:auto}.markdown pre code{font-family:Aero Mono,Consolas,monospace;font-size:.9em}.markdown :not(pre)>code{color:#194c68;overflow-wrap:anywhere;background:#edf5f8;border-radius:.2rem;padding:.1em .3em}.markdown img{max-width:100%;height:auto;margin:2rem auto;display:block}.markdown table{border-collapse:collapse;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:2rem 0;display:block;overflow-x:auto}.markdown th,.markdown td{text-align:left;vertical-align:top;border:1px solid #c3dce7;padding:.65rem .85rem}.markdown th{color:#174f70;background:#edf7fa;font-weight:700}.markdown tbody tr:nth-child(2n){background:#f5fafc}@media (width<=640px){.markdown{font-size:1rem;line-height:1.65}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.5rem 0}.markdown pre{padding:1rem}.markdown th,.markdown td{padding:.5rem .65rem}}html.dark .markdown{color:#d9e8f1}html.dark .markdown blockquote{color:#d9e8f1;background:#172f42;border-left-color:#4fb6cc}html.dark .markdown h2,html.dark .markdown h3,html.dark .markdown h4{color:#a8e7f5}html.dark .markdown a{color:#81d9f5}html.dark .markdown a:hover{color:#c2f0ff}html.dark .markdown a:focus-visible{outline-color:#9ceeff;box-shadow:0 0 0 2px #112638}html.dark .markdown pre,html.dark .markdown :not(pre)>code{color:#d3edf5;background:#091a29}html.dark .markdown th,html.dark .markdown td{border-color:#35576b}html.dark .markdown th{color:#edfbff;background:linear-gradient(#2d6d81,#1d4c62 50%,#15394d 52%,#286176)}html.dark .markdown tbody tr:nth-child(2n){background:#172e40}
+</style></head><body id="top"><a href="#contenido" class="skip-link">Skip to content</a><div class="site-frame"><header class="site-header"><div class="header-glass"><div class="site-identity"><a href="/en" class="site-name">Jerome Olvera</a><p class="site-role">Software Engineer</p></div><button type="button" class="theme-toggle" aria-label="Switch to Dark Aero" aria-pressed="false" title="Switch to Dark Aero" data-light-label="Light Aero" data-dark-label="Dark Aero" data-theme-action="Switch to" data-astro-cid-l6lhmie6><svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-l6lhmie6><g class="theme-sun" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" data-astro-cid-l6lhmie6></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" data-astro-cid-l6lhmie6></path></g><path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" data-astro-cid-l6lhmie6></path></svg><span class="theme-toggle-label" data-astro-cid-l6lhmie6>Dark Aero</span></button></div><nav class="site-navigation" aria-label="Main navigation"><a href="/en">Home</a><a href="/en/blog" aria-current="page">Articles</a><a href="https://github.com/jerolan" class="desktop-nav-link">GitHub</a><a href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/" class="desktop-nav-link">LinkedIn</a><a href="https://twitter.com/sediceyerom" class="desktop-nav-link">Twitter</a><a href="/blog/serverless" lang="es" hreflang="es">Español</a></nav></header><div class="site-layout"><main id="contenido" class="page-content" tabindex="-1"><nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en">Home</a></li><li aria-hidden="true">/</li><li><a href="/en/blog">Articles</a></li><li aria-hidden="true">/</li><li aria-current="page">Serverless Applications</li></ol></nav><article class="aero-panel article-panel"><div class="panel-heading">Article</div><div class="article-panel-body"><h1 class="article-heading">Serverless Applications</h1><p class="article-meta"><span>Jerome Olvera</span><span aria-hidden="true">·</span><time datetime="2023-07-20">Jul 20, 2023</time></p><div class="article-content"><figure class="article-cover"><div class="relative aspect-video w-full overflow-hidden"><img src="/images/serverless.jpg" alt="Close-up of a knotted rope net. Photo by Thomas Couillard on Unsplash." loading="lazy" decoding="async" class="object-contain object-center" style="position:absolute;inset:0;width:100%;height:100%"></div><figcaption>Close-up of a knotted rope net. Photo by Thomas Couillard on Unsplash.</figcaption></figure><div class="markdown"><p>Serverless is an approach to cloud application development in which developers focus on writing individual functions that run in response to specific events. These functions are ephemeral and scale automatically with demand, without the need to manage the infrastructure. This approach lets developers set server administration aside and focus on application logic, offering greater agility, automatic scaling, and lower costs by paying only for function execution time.</p>
+<p>The promise of greater agility, automatic scaling, and lower costs in serverless architecture depends on the context and specific use case. While serverless can provide these benefits in many scenarios, it is important to consider whether the architecture suits each application's particular needs and characteristics.</p>
+<p>In some cases, adopting serverless architecture can lead to higher costs if it is not planned and optimized properly. For example, if an application has a constant, predictable workload, traditional infrastructure may be more cost-effective than serverless functions, where you pay for each invocation and execution time.</p>
+<p>It is therefore essential to evaluate the context and use case carefully before deciding to adopt serverless architecture. Factors to consider include variability in demand, the nature of the application, operating costs, and performance needs. This helps determine whether serverless really makes sense in that particular context and will provide greater agility, automatic scaling, and lower costs.</p>
+<h2 id="key-components">Key components</h2>
+<blockquote>
+<p>For all these examples, I will use the <a href="https://www.serverless.com/">Serverless Framework</a> and <a href="https://aws.amazon.com/">AWS</a>.</p>
+</blockquote>
+<p>The truth about server-"less" is that there are indeed servers. For those, we need cloud service providers such as AWS Lambda, Azure Functions, and Google Cloud Functions. These providers handle infrastructure management, automatic scaling, security, and monitoring, allowing developers to focus on application logic.</p>
+<p>In addition to the cloud providers above, there are more specialized providers offering specific services for serverless architecture, such as Supabase (database services and other Firebase-style utilities) and Vercel (deployment and hosting for static web applications and edge functions).</p>
+<h3 id="functions-and-triggers">Functions and triggers</h3>
+<p>Since one goal of serverless is for developers to focus less on infrastructure and more on application logic, Lambda functions are a key component. These functions encapsulate a single "unit of work." AWS offers runtimes for different languages such as Node.js, Golang, and Python.</p>
+<p>One property of these functions is that they are elastic. This means they can handle varying workloads and automatically adapt to changes in demand. Each function runs in its own <em>isolated</em> environment. These functions are usually charged according to a combination of invocations, execution time, and allocated resources (memory).</p>
+<p>For Amazon, a common way to invoke Lambda functions is through HTTP calls, much like a REST API. Functions are associated with an endpoint that receives the HTTP call's arguments and passes them to the corresponding function. This lets you apply application logic, such as retrieving items from a shopping cart or performing other actions.</p>
+<p>When I started working with this model, I struggled to understand that many responsibilities I used to delegate to my application framework, such as deserializing JSON, retrieving headers, or implementing authentication, are now delegated to the service provider. This transition to serverless architecture can feel a little strange, since everything Express used to do for me, for example, is replaced by services provided by the provider in the AWS Lambda case.</p>
+<p>Previously, the code in my application might have looked like this:</p>
+<pre><code><span><span>const</span><span> express</span><span> =</span><span> require</span><span>(</span><span>"express"</span><span>);</span></span>
+<span><span>const</span><span> jwt</span><span> =</span><span> require</span><span>(</span><span>"jwt"</span><span>);</span></span>
+<span><span>const</span><span> authorizer</span><span> =</span><span> require</span><span>(</span><span>"./authorizer"</span><span>);</span></span>
+<span></span>
+<span><span>const</span><span> app</span><span> =</span><span> express</span><span>();</span></span>
+<span></span>
+<span><span>app.</span><span>post</span><span>(</span><span>"/hello"</span><span>, authorizer, (</span><span>req</span><span>, </span><span>res</span><span>) </span><span>=></span><span> {</span></span>
+<span><span>  const</span><span> { </span><span>name</span><span> } </span><span>=</span><span> req.body;</span></span>
+<span><span>  res.</span><span>status</span><span>(</span><span>200</span><span>).</span><span>json</span><span>({ message: </span><span>`Hello, ${</span><span>name</span><span>}!`</span><span> });</span></span>
+<span><span>});</span></span>
+<span></span>
+<span><span>app.</span><span>listen</span><span>(</span><span>3000</span><span>, () </span><span>=></span><span> {</span></span>
+<span><span>  console.</span><span>log</span><span>(</span><span>"Server is running on port 3000."</span><span>);</span></span>
+<span><span>});</span></span></code></pre>
+<p>In AWS Lambda, the code would look like this:</p>
+<pre><code><span><span>export</span><span> function</span><span> hello</span><span>(</span><span>event</span><span>) {</span></span>
+<span><span>  const</span><span> { </span><span>name</span><span> } </span><span>=</span><span> JSON</span><span>.</span><span>parse</span><span>(event.body);</span></span>
+<span><span>  return</span><span> {</span></span>
+<span><span>    message: message: </span><span>`Hello, ${</span><span>name</span><span>}!`</span><span>,</span></span>
+<span><span>  };</span></span>
+<span><span>}</span></span></code></pre>
+<p>We can see how Lambda delegates more responsibility to the service provider, such as routing and server configuration, since the provider receives events and runs the corresponding functions.</p>
+<p>Just as we can invoke a Lambda through an HTTP call, that is only one of many triggers we can use to run our functions. Since serverless is meant to let us spend less time writing infrastructure and delegate it to the provider, we can listen for database changes, queue messages, timers, file uploads, and more.</p>
+<p>Events and triggers make serverless applications reactive and event-driven. Functions run only when needed in response to specific events, saving resources and ensuring that application capacity automatically adjusts to demand.</p>
+<h2 id="patterns-and-principles">Patterns and principles</h2>
+<p>A crucial point that would have been useful to know before entering the serverless world is that, unlike monolithic services or traditional application development, serverless inherently requires implementing distributed application or microservice patterns.</p>
+<p>As mentioned earlier, Lambda functions represent individual units of work. To develop a complete application flow in a serverless environment, we need to split it into multiple processes and carefully consider how to distribute and communicate the logic between them.</p>
+<p>To illustrate some of the patterns and good practices we implement in serverless, let us develop a practical application case. Suppose we have an ordering system and want to check whether a user has enough balance to place an order.</p>
+<h3 id="data-patterns">Data patterns</h3>
+<p>Repositories: The term "repositories" can have different definitions and contexts. In domain-driven design, repositories are a way to persist and access the state of "domain entities." They focus on managing and manipulating domain objects, encapsulating the specific data access logic. Therefore, in this context, repositories are not used to abstract and encapsulate data access in general throughout an application.</p>
+<p>If you need an abstraction that helps you test your applications by removing a dependency on a specific database, or if you are looking for a way to decouple and replace the strategy used to store data, you may not need to use repositories directly. Instead, you can consider a DataStore or another abstraction that lets you achieve those goals. It is important to remember that repositories are a term specifically associated with domain-driven design and are intended to manage persistence and access to domain objects.</p>
+<pre><code><span><span>// domain.ts</span></span>
+<span><span>export</span><span> interface</span><span> IRepository</span><span>&#x3C;</span><span>T</span><span> extends</span><span> Entity</span><span>> {</span></span>
+<span><span>  add</span><span>(</span><span>entity</span><span>:</span><span> T</span><span>)</span><span>:</span><span> void</span><span>;</span></span>
+<span><span>  update</span><span>(</span><span>entity</span><span>:</span><span> T</span><span>)</span><span>:</span><span> void</span><span>;</span></span>
+<span><span>  get</span><span>(</span><span>id</span><span>:</span><span> string</span><span>)</span><span>:</span><span> Promise</span><span>&#x3C;</span><span>T</span><span> |</span><span> null</span><span>>;</span></span>
+<span><span>}</span></span></code></pre>
+<p>Unit of Work: The Unit of Work pattern is used to group transactions and database changes into a single coherent unit. In my interpretation, it can be seen as an evolution of repositories. Like them, Unit of Work is a way to group transactions between domain entities.</p>
+<p>They can be as simple as an interface, but you could instantiate as many as you have domain transactions.</p>
+<pre><code><span><span>// domain.ts</span></span>
+<span><span>export</span><span> interface</span><span> IUnitOfWork</span><span> {</span></span>
+<span><span>  transactionId</span><span>:</span><span> string</span><span>;</span></span>
+<span><span>  commit</span><span>()</span><span>:</span><span> Promise</span><span>&#x3C;</span><span>void</span><span>>;</span></span>
+<span><span>}</span></span></code></pre>
+<p>A common mistake we can make when not using Unit of Work is creating separate transactions. This can lead to inconsistent data if one of the transactions fails.</p>
+<p>In this case, if the user update (userRepo.update(user)) succeeds but adding the transaction (transactRepo.add(transaction)) fails, the data will be left in an inconsistent state. The user's balance will have been reduced, but the transaction will not have been recorded.</p>
+<pre><code><span><span>function</span><span> main</span><span>() {</span></span>
+<span><span>  const</span><span> amount</span><span> =</span><span> 10</span><span>;</span></span>
+<span><span>  const</span><span> transaction</span><span> =</span><span> transaction.</span><span>new</span><span>(amount);</span></span>
+<span><span>  user.</span><span>reduceBalance</span><span>(amount);</span></span>
+<span></span>
+<span><span>  // two separate transactions are created</span></span>
+<span><span>  // if one fails, the data will be inconsistent</span></span>
+<span><span>  await</span><span> userRepo.</span><span>update</span><span>(user);</span></span>
+<span><span>  await</span><span> transactRepo.</span><span>add</span><span>(transaction);</span></span>
+<span><span>}</span></span></code></pre>
+<p>One possible solution would be to use the transaction object offered by our ORM.</p>
+<pre><code><span><span>function</span><span> main</span><span>() {</span></span>
+<span><span>  const</span><span> amount</span><span> =</span><span> 10</span><span>;</span></span>
+<span><span>  const</span><span> transaction</span><span> =</span><span> transaction.</span><span>new</span><span>(amount);</span></span>
+<span><span>  user.</span><span>reduceBalance</span><span>(amount);</span></span>
+<span></span>
+<span><span>  // this couples us to our database.</span></span>
+<span><span>  const</span><span> dbTransact</span><span> =</span><span> db.</span><span>beginTran</span><span>();</span></span>
+<span><span>  await</span><span> userRepo.</span><span>update</span><span>(user, dbTransact);</span></span>
+<span><span>  await</span><span> transactRepo.</span><span>add</span><span>(transaction, dbTransact);</span></span>
+<span><span>  dbTransact.</span><span>commit</span><span>();</span></span>
+<span><span>}</span></span></code></pre>
+<p>With Unit of Work, operations are grouped into a single coherent transaction. If any operation fails, the entire transaction is rolled back, maintaining data consistency. This avoids inconsistencies and ensures data integrity if errors occur during processing.</p>
+<pre><code><span><span>function</span><span> main</span><span>() {</span></span>
+<span><span>  const</span><span> amount</span><span> =</span><span> 10</span><span>;</span></span>
+<span><span>  const</span><span> transaction</span><span> =</span><span> transaction.</span><span>new</span><span>(amount);</span></span>
+<span><span>  user.</span><span>reduceBalance</span><span>(amount);</span></span>
+<span></span>
+<span><span>  // internally, the repositories have access to the UnitOfWork</span></span>
+<span><span>  userRepo.</span><span>update</span><span>(user);</span></span>
+<span><span>  transactRepo.</span><span>add</span><span>(transaction);</span></span>
+<span><span>  unitOfWork.</span><span>commit</span><span>();</span></span>
+<span><span>}</span></span></code></pre>
+<h3 id="resilience-patterns-let-it-crash">Resilience patterns (Let it crash)</h3>
+<p>Resilience is an application's ability to recover from errors. In client-server HTTP APIs, a user can resend a request if it fails. But what happens when a request fails between two services or while trying to reach an external service? In those cases, there is no user to resend it.</p>
+<p>To address this problem, we implement resilience patterns that let our application recover from failures and keep working even in catastrophic situations. AWS Lambda offers the option by default to retry a Lambda function operation in the event of an error. In addition, when combined with tools such as SNS, SQS, or EventBridge, a set of tools is available to retry and replay events after failures.</p>
+<p>Within our application, we can apply the Retry pattern internally, configuring retries for transient failures. This lets the serverless application retry the operation after an error, improving fault tolerance and system stability.</p>
+<pre><code><span><span>await</span><span> retryWithExponentialBackoff</span><span>(() </span><span>=></span><span> {</span></span>
+<span><span>  return</span><span> eventBridgeClient.</span><span>putEvents</span><span>({</span></span>
+<span><span>    Entries: [</span></span>
+<span><span>      {</span></span>
+<span><span>        EventBusName: process.env.</span><span>INTEGRATION_EVENTS_EVENT_BUS</span><span>!</span><span>,</span></span>
+<span><span>        Source: process.env.</span><span>INTEGRATION_EVENTS_SOURCE</span><span>!</span><span>,</span></span>
+<span><span>        DetailType: item.name,</span></span>
+<span><span>        Detail: </span><span>JSON</span><span>.</span><span>stringify</span><span>(item),</span></span>
+<span><span>      },</span></span>
+<span><span>    ],</span></span>
+<span><span>  });</span></span>
+<span><span>});</span></span></code></pre>
+<p>Besides Retry, I would recommend exploring other patterns you can implement according to your use case, such as Circuit Breaker, Bulkhead, or Fallback. These are part of the Application Resiliency Patterns and can offer additional strategies for ensuring your application's resilience and robustness.</p>
+<p>You can find more information about these patterns and their implementation at the following link: <a href="https://learn.microsoft.com/en-us/azure/well-architected/resiliency/reliability-patterns">Reliability patterns</a>.</p>
+<h3 id="concurrency-patterns">Concurrency patterns</h3>
+<p>For data read and write operations, concurrency is a critical consideration for correct and consistent behavior in environments where multiple processes or threads can access the same data at the same time. In a serverless environment, we must remember that each process operates independently and our application can scale and be served by many processes simultaneously.</p>
+<p>Optimistic vs. Pessimistic Concurrency: These patterns refer to different approaches to handling concurrency in data reads and writes. Optimistic concurrency assumes there will be no concurrent write conflicts and allows operations to proceed without locks. Pessimistic concurrency, on the other hand, uses locking or mutual exclusion mechanisms to ensure that conflicts do not occur during concurrent operations.</p>
+<p>The concurrency strategy best suited to your needs depends on your application's design. However, these concurrency patterns should be complemented by the resilience approach mentioned above. In both cases, you will likely need to catch exceptions associated with concurrent operations and retry to handle failures.</p>
+<p>We can see how a controlled version is applied to the entity in our repository. Before performing an update, the current version of the entity in the database is checked against the expected version. If there is a discrepancy, the update does not take place. This ensures that concurrent updates cannot overwrite changes made by other transactions.</p>
+<pre><code><span><span>update</span><span>: (</span><span>entity</span><span>:</span><span> Domain</span><span>.</span><span>Entity</span><span>)</span><span>:</span><span> void</span><span> =></span><span> {</span></span>
+<span><span>  const</span><span> { </span><span>id</span><span>, </span><span>...</span><span>entityValues</span><span> } </span><span>=</span><span> entity;</span></span>
+<span><span>  entityValues.version</span><span>++</span><span>;</span></span>
+<span><span>  console.</span><span>info</span><span>(</span><span>convertObjectToDynamoDBUpdate</span><span>(entityValues));</span></span>
+<span><span>  const</span><span> {</span></span>
+<span><span>    UpdateExpression</span><span>,</span></span>
+<span><span>    ExpressionAttributeValues</span><span>,</span></span>
+<span><span>    ExpressionAttributeNames</span><span>,</span></span>
+<span><span>  } </span><span>=</span><span> convertObjectToDynamoDBUpdate</span><span>(entityValues);</span></span>
+<span><span>  unitOfWork.</span><span>register</span><span>([</span></span>
+<span><span>    {</span></span>
+<span><span>      Update: {</span></span>
+<span><span>        TableName: tableName,</span></span>
+<span><span>        Key: { id: { S: id } },</span></span>
+<span><span>        UpdateExpression: UpdateExpression,</span></span>
+<span><span>        ConditionExpression: </span><span>"#version = :currentVersion"</span><span>,</span></span>
+<span><span>        ExpressionAttributeNames: {</span></span>
+<span><span>          "#version"</span><span>: </span><span>"version"</span><span>,</span></span>
+<span><span>          ...</span><span>ExpressionAttributeNames,</span></span>
+<span><span>        },</span></span>
+<span><span>        ExpressionAttributeValues: {</span></span>
+<span><span>          ":currentVersion"</span><span>: { N: </span><span>`${</span><span>entityValues</span><span>.</span><span>version</span><span> -</span><span> 1</span><span>}`</span><span> },</span></span>
+<span><span>          ...</span><span>ExpressionAttributeValues,</span></span>
+<span><span>        },</span></span>
+<span><span>      },</span></span>
+<span><span>    },</span></span>
+<span><span>  ]);</span></span>
+<span><span>},</span></span></code></pre>
+<h3 id="distributed-patterns">Distributed patterns</h3>
+<p>In distributed environments, where systems consist of multiple interconnected components, patterns and practices that facilitate coordination, scalability, and data management are essential.</p>
+<p>CQRS (Command Query Responsibility Segregation): This pattern separates read operations (queries) and write operations (commands) into different data models and business logic. CQRS is nothing magical; it is simply the separation of writes and reads.</p>
+<p>The main reason to divide these cases is that they have different needs. For reads, we can optimize efficiency by skipping the repository pattern and accessing the data we need directly through queries. We can also implement a cache layer to improve performance further.</p>
+<p>Writes, on the other hand, require stricter validation and implementation of all business rules. They also involve loading related data from different tables to construct a valid and safe record.</p>
+<p>By separating read and write responsibilities, we can optimize query performance and ensure data integrity during writes. This allows a more flexible and scalable design, since we can adjust each model and its business logic to its particular needs.</p>
+<p>It is important to note that implementing CQRS can add complexity to an application's architecture. Therefore, it is advisable to carefully assess whether the benefits of separating reads and writes outweigh the additional development and maintenance costs.</p>
+<p>SAGAS: The SAGAS pattern is used to coordinate and manage distributed transactions and events in a system. In a serverless context, this pattern can be applied to manage complex workflows involving multiple functions and services, ensuring operations are performed consistently and in coordination.</p>
+<p>Event Sourcing: In this pattern, events representing changes made in the system are stored instead of the current state. This lets us reconstruct the current state from the stored events and also makes it easier to audit and trace changes.</p>
+<h3 id="in-conclusion">In conclusion</h3>
+<p>The patterns discussed in this section are key concepts that would have been beneficial to know before developing serverless and distributed applications. Learning and applying them can make a significant difference in the quality and performance of our applications.</p>
+<p>It is important not to apply every pattern indiscriminately to every service and piece of infrastructure. Each technological and architectural decision must be evaluated according to the use case and specific needs. There is no one solution for every scenario. Understanding these patterns and keeping them in mind, however, gives us additional tools to address common challenges and improve our applications.</p>
+<p>It is also essential to remember that applications evolve. As they evolve and grow, applying some of the patterns learned here may become necessary. Understanding these concepts gives us the foundation and ability to adapt our applications as needs change.</p></div></div></div></article></main><aside class="site-sidebar" aria-label="About Jerome and other links"><section class="aero-panel profile-panel"><h2 class="panel-heading">My profile</h2><div class="profile-content"><div class="profile-orb" aria-hidden="true">JO</div><a class="aero-button" href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/">View LinkedIn</a></div></section><section class="aero-panel"><h2 class="panel-heading">Explore</h2><ul class="sidebar-links"><li><a href="/en">Home<img src="/images/aero/oxygen/go-home.png" alt="" width="24" height="24"></a></li><li><a href="/en/blog">All articles</a></li><li><a href="https://github.com/jerolan">GitHub</a></li><li><a href="https://twitter.com/sediceyerom">Twitter</a></li></ul></section><section class="aero-panel panel-green"><h2 class="panel-heading">Hobbies and communities</h2><ul class="sidebar-links"><li><a href="https://www.facebook.com/javascriptmerida/">JavaScript Merida<img src="/images/aero/oxygen/applications-internet.png" alt="" width="24" height="24"></a></li><li><a href="https://www.awayfromjs.dev/">Away from JavaScript</a></li><li><a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a></li></ul></section><section class="aero-panel"><h2 class="panel-heading">Elsewhere</h2><ul class="sidebar-links"><li><a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">React In Theory</a></li><li><a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">Trabajando con Monorepos (Spanish)</a></li></ul></section></aside></div><footer class="site-footer"><div class="footer-top"><p>Jerome Olvera · Personal site</p><a href="#top">Back to top</a></div><p class="resource-credit">Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>. Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.<a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.</p></footer></div></body></html>

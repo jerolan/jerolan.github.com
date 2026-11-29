@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="follow, index"><meta name="theme-color" content="#0875b0"><script>(() => {
+  const key = "dark-mode-enabled";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      return saved === "true" ? "dark" : saved === "false" ? "light" : "system";
+    } catch {
+      return root.dataset.themePreference || "system";
+    }
+  };
+
+  let toggle;
+  function apply(preference) {
+    const dark = preference === "dark" || (preference === "system" && media.matches);
+    root.classList.toggle("dark", dark);
+    root.dataset.themePreference = preference;
+    themeColor.content = dark ? "#091725" : "#0875b0";
+
+    if (toggle) {
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
+      toggle.querySelector(".theme-toggle-label").textContent = label;
+    }
+  }
+
+  const sync = () => apply(readPreference());
+  sync();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.querySelector(".theme-toggle");
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark ? "dark" : "light");
+      try {
+        window.localStorage.setItem(key, String(dark));
+      } catch {
+        // The theme still works for this page when storage is unavailable.
+      }
+    });
+
+    media.addEventListener("change", () => {
+      if (root.dataset.themePreference === "system") sync();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  });
+})();
+</script><title>How do I use Copilot to write code? | Jerome Olvera</title><meta name="description" content="The way I integrate AI into my workflow has evolved with one clear goal in mind: reducing friction between the model and the actual context of the code."><link rel="canonical" href="https://jerolan.github.io/en/blog/using-copilot-to-write-code"><link rel="alternate" hreflang="es" href="https://jerolan.github.io/blog/como-utilizo-copilot-para-escribir-codigo"><link rel="alternate" hreflang="en" href="https://jerolan.github.io/en/blog/using-copilot-to-write-code"><meta property="og:site_name" content="Jerome Olvera"><meta property="og:description" content="The way I integrate AI into my workflow has evolved with one clear goal in mind: reducing friction between the model and the actual context of the code."><meta name="twitter:title" content="How do I use Copilot to write code?"><meta name="twitter:description" content="The way I integrate AI into my workflow has evolved with one clear goal in mind: reducing friction between the model and the actual context of the code."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sediceyerom"><script async src="https://www.googletagmanager.com/gtag/js?id=398760427"></script><script>(function(){const analyticsId = "398760427";
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        })();</script><link rel="stylesheet" href="/_astro/Site.BxBowdzw.css"><style>.markdown{color:#244b60;overflow-wrap:anywhere;font-size:1.125rem;line-height:1.65}.markdown>:first-child{margin-top:0}.markdown>:last-child{margin-bottom:0}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.75rem 0}.markdown ul,.markdown ol{padding-left:1.75rem}.markdown ul{list-style:outside}.markdown ol{list-style:decimal}.markdown li+li{margin-top:.5rem}.markdown blockquote{background:#eef7fa;border-left:.25rem solid #74b9d2;padding:.75rem 1rem}.markdown blockquote>:first-child{margin-top:0}.markdown blockquote>:last-child{margin-bottom:0}.markdown h2,.markdown h3,.markdown h4{color:#174f70;overflow-wrap:anywhere;margin:2.75rem 0 1rem;font-weight:700;line-height:1.25}.markdown h2{font-size:clamp(1.5rem,4vw,2rem)}.markdown h3{font-size:clamp(1.25rem,3vw,1.5rem)}.markdown h4{font-size:1.125rem}.markdown a{color:#006da7;text-underline-offset:.15em;text-decoration:underline .08em}.markdown a:hover{color:#004d79}.markdown a:focus-visible{outline-offset:3px;border-radius:.125rem;outline:2px solid #006da7}.markdown pre{color:#194c68;-moz-tab-size:2;-o-tab-size:2;tab-size:2;white-space:pre;-webkit-overflow-scrolling:touch;background:#edf5f8;border-radius:.25rem;max-width:100%;padding:1.25rem;overflow:auto}.markdown pre code{font-family:Aero Mono,Consolas,monospace;font-size:.9em}.markdown :not(pre)>code{color:#194c68;overflow-wrap:anywhere;background:#edf5f8;border-radius:.2rem;padding:.1em .3em}.markdown img{max-width:100%;height:auto;margin:2rem auto;display:block}.markdown table{border-collapse:collapse;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:2rem 0;display:block;overflow-x:auto}.markdown th,.markdown td{text-align:left;vertical-align:top;border:1px solid #c3dce7;padding:.65rem .85rem}.markdown th{color:#174f70;background:#edf7fa;font-weight:700}.markdown tbody tr:nth-child(2n){background:#f5fafc}@media (width<=640px){.markdown{font-size:1rem;line-height:1.65}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.5rem 0}.markdown pre{padding:1rem}.markdown th,.markdown td{padding:.5rem .65rem}}html.dark .markdown{color:#d9e8f1}html.dark .markdown blockquote{color:#d9e8f1;background:#172f42;border-left-color:#4fb6cc}html.dark .markdown h2,html.dark .markdown h3,html.dark .markdown h4{color:#a8e7f5}html.dark .markdown a{color:#81d9f5}html.dark .markdown a:hover{color:#c2f0ff}html.dark .markdown a:focus-visible{outline-color:#9ceeff;box-shadow:0 0 0 2px #112638}html.dark .markdown pre,html.dark .markdown :not(pre)>code{color:#d3edf5;background:#091a29}html.dark .markdown th,html.dark .markdown td{border-color:#35576b}html.dark .markdown th{color:#edfbff;background:linear-gradient(#2d6d81,#1d4c62 50%,#15394d 52%,#286176)}html.dark .markdown tbody tr:nth-child(2n){background:#172e40}
+</style></head><body id="top"><a href="#contenido" class="skip-link">Skip to content</a><div class="site-frame"><header class="site-header"><div class="header-glass"><div class="site-identity"><a href="/en" class="site-name">Jerome Olvera</a><p class="site-role">Software Engineer</p></div><button type="button" class="theme-toggle" aria-label="Switch to Dark Aero" aria-pressed="false" title="Switch to Dark Aero" data-light-label="Light Aero" data-dark-label="Dark Aero" data-theme-action="Switch to" data-astro-cid-l6lhmie6><svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-l6lhmie6><g class="theme-sun" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" data-astro-cid-l6lhmie6></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" data-astro-cid-l6lhmie6></path></g><path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" data-astro-cid-l6lhmie6></path></svg><span class="theme-toggle-label" data-astro-cid-l6lhmie6>Dark Aero</span></button></div><nav class="site-navigation" aria-label="Main navigation"><a href="/en">Home</a><a href="/en/blog" aria-current="page">Articles</a><a href="https://github.com/jerolan" class="desktop-nav-link">GitHub</a><a href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/" class="desktop-nav-link">LinkedIn</a><a href="https://twitter.com/sediceyerom" class="desktop-nav-link">Twitter</a><a href="/blog/como-utilizo-copilot-para-escribir-codigo" lang="es" hreflang="es">Español</a></nav></header><div class="site-layout"><main id="contenido" class="page-content" tabindex="-1"><nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en">Home</a></li><li aria-hidden="true">/</li><li><a href="/en/blog">Articles</a></li><li aria-hidden="true">/</li><li aria-current="page">How do I use Copilot to write code?</li></ol></nav><article class="aero-panel article-panel"><div class="panel-heading">Article</div><div class="article-panel-body"><h1 class="article-heading">How do I use Copilot to write code?</h1><p class="article-meta"><span>Jerome Olvera</span><span aria-hidden="true">·</span><time datetime="2025-12-29">Dec 29, 2025</time></p><div class="article-content"><div class="markdown"><hr>
+<h2 id="key-concepts">Key concepts</h2>
+<p>Before talking about workflows or tricks, there are concepts you need to master if you're going to work with AI agents. These concepts separate someone who gets poor-quality results from someone who consistently gets good ones.</p>
+<hr>
+<h2 id="context">Context</h2>
+<p>Context is all the information the agent has available to understand you and produce something useful. I divide it into two types: <strong>static</strong> and <strong>dynamic</strong>.</p>
+<h3 id="static-context">Static context</h3>
+<p>This is everything that is <strong>always</strong> loaded from the start of the conversation. The agent already has it before you write a single word.</p>
+<p>In Copilot, static context artifacts include:</p>
+<ul>
+<li><strong><code>AGENTS.md</code></strong> — Workspace-level instructions the agent reads automatically.</li>
+<li><strong><code>copilot-instructions.md</code></strong> — Global Copilot instructions that apply to all conversations.</li>
+<li><strong><code>instructions.md</code></strong> — Additional instructions that can be modularized by folder or purpose.</li>
+<li><strong>Agent files</strong> (previously called <em>chat modes</em>) — Custom agent definitions that include their own system text.</li>
+</ul>
+<p>Think of this as the agent's "base memory": it tells the agent who it is, what rules to follow, and how to behave in your project.</p>
+<h3 id="dynamic-context">Dynamic context</h3>
+<p>This is everything the agent discovers on its own as it works. It isn't predefined. The agent acquires it as the task progresses.</p>
+<p>Examples:</p>
+<ul>
+<li><strong>Source code</strong> the agent reads while searching the workspace.</li>
+<li><strong>Additional instruction files</strong> it discovers while navigating folders, such as <code>instructions.md</code> files with specific <code>applyTo</code> values.</li>
+<li><strong>Nested <code>AGENTS.md</code> files</strong> in project subfolders that the agent encounters while exploring the structure.</li>
+<li><strong>Search results</strong>, build errors, terminal output, and any other artifacts the agent consults during the session.</li>
+<li><strong>SKILLS and MCPs</strong>, which I'll explain later.</li>
+</ul>
+<hr>
+<h2 id="skills"><a href="https://skills.sh/">Skills</a></h2>
+<p>Skills are relatively new and gained popularity very quickly because they make it easy to share context between projects and agents.</p>
+<p>For me, skills completely changed the way I work with AI agents. When I started writing this article, skills didn't exist yet. A month later, they were defining how code is developed with AI.</p>
+<p>A skill is a <code>SKILL.md</code> file that encapsulates domain knowledge, best practices, and proven workflows for a specific area, such as testing, technical design, performance, or API design.</p>
+<p>Before skills, each project had to reinvent its instructions from scratch. Skills solve that problem: they're portable and reusable. You write the knowledge once and apply it in any project or agent.</p>
+<p>Especially outside GitHub Copilot, where <code>instructions.md</code> files didn't exist, people were looking for a way to share knowledge between projects and agents.</p>
+<p>The good thing is that skills are a universal standard similar to <code>AGENTS.md</code>, so you can use them in whichever agent you prefer: Claude Code, OpenCode, GitHub Copilot, and so on.</p>
+<blockquote>
+<p>In Copilot Chat, support for skills moved from experimental to stable relatively shortly before this article was written.</p>
+</blockquote>
+<h3 id="how-to-install-skills">How to install skills</h3>
+<p>There are several ways to add skills to your project:</p>
+<p><strong>1. Manual</strong> — Copy the <code>SKILL.md</code> file directly into your project's skills folder, for example <code>.copilot/skills/my-skill/SKILL.md</code>. It always works, with no dependencies.</p>
+<p><strong>2. Vercel CLI (<a href="https://skills.sh/">skills.sh</a>)</strong> — Vercel created an open skills ecosystem with a CLI that installs them with a single command:</p>
+<pre><code><span><span>npx</span><span> skills</span><span> add</span><span> vercel-labs/agent-skills</span></span></code></pre>
+<p>The CLI downloads the skill files from GitHub and configures them automatically for your agent.</p>
+<p><strong>3. Context7 CLI</strong> — <a href="https://context7.com/">Context7</a> also offers a catalog of installable skills:</p>
+<pre><code><span><span>npx</span><span> ctx7</span><span> skills</span><span> install</span><span> &#x3C;</span><span>owner/rep</span><span>o</span><span>></span></span></code></pre>
+<h3 id="examples-of-skills">Examples of skills</h3>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Source</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vercel-react-best-practices</code></td>
+<td>vercel-labs/agent-skills</td>
+<td>More than 40 performance rules for React/Next.js, prioritized by impact.</td>
+</tr>
+<tr>
+<td><code>web-design-guidelines</code></td>
+<td>vercel-labs/agent-skills</td>
+<td>Audits your UI against more than 100 accessibility, performance, and UX rules.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-to-activate-skills-predictably">How to activate skills predictably</h3>
+<p>The agent activates a skill automatically when it detects that your task matches its domain. You don't need to invoke it manually.</p>
+<p>When I started using skills, I noticed other people reporting an experience similar to mine: sometimes the skill didn't activate or the agent didn't seem to use it. VS Code even offers a <code>Use Skill Adherence Prompt</code> setting to make the agent use skills more predictably. Over time this has become less common, I suppose because of skill adoption and tool updates.</p>
+<p>One tip or good practice to make sure this doesn't happen is to be very obvious and clear about when a skill should activate in its metadata header. Think of that header as the only thing the agent has to decide whether the skill applies to the task.</p>
+<pre><code><span><span>---</span></span>
+<span><span>name: technical-design-writer</span></span>
+<span><span>description: |</span></span>
+<span><span>  Use when the user explicitly asks to:</span></span>
+<span><span>  -</span><span> Create, write, or draft a "tech design", "technical design", "diseño técnico", or "technical design document"</span></span>
+<span><span>  -</span><span> Document a system design, architecture proposal, or implementation plan using a formal template</span></span>
+<span><span>  -</span><span> Follow a standard format for technical decisions with APIs, data models, and operational impact</span></span>
+<span></span>
+<span><span>  DO NOT use for: specs, ADRs only, slide presentations, diagrams only, or informal technical notes.</span></span>
+<span></span>
+<span><span>  This skill enforces a mandatory Markdown template with sections for: Summary, Context, Options, Detailed Design (APIs, data, code, PoC), Metrics, and Consequences.</span></span>
+<span><span>compatibility: opencode</span></span>
+<span><span>---</span></span></code></pre>
+<hr>
+<h2 id="mcps-model-context-protocol"><a href="https://modelcontextprotocol.io/">MCPs (Model Context Protocol)</a></h2>
+<p>MCPs have been around in the ecosystem longer than skills, and they're also part of dynamic context. The difference: skills give the agent <em>knowledge</em>, while MCPs give it <em>capabilities</em>. With an MCP, the agent can do things and consult external sources it otherwise couldn't reach.</p>
+<p>An MCP is an open standard that connects AI agents to external tools and services through a uniform protocol. In practice, an MCP server exposes <strong>tools</strong> that the agent invokes directly: searching documentation, creating issues, querying APIs, interacting with databases, and so on.</p>
+<p>Without MCPs, an agent can only read files and run terminal commands. With MCPs, its reach multiplies:</p>
+<ul>
+<li>Access to up-to-date documentation instead of relying on training data that may be outdated.</li>
+<li>Interaction with external services such as Jira, GitHub, Confluence, databases, and proprietary APIs.</li>
+<li>Workflow automation: create issues, open PRs, publish pages, all from chat.</li>
+</ul>
+<h3 id="mcp-examples">MCP examples</h3>
+<table>
+<thead>
+<tr>
+<th>MCP</th>
+<th>What it enables</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><a href="https://context7.com/">Context7</a></strong></td>
+<td>Up-to-date documentation for 69,000+ libraries injected directly into the prompt. Eliminates hallucinations of nonexistent APIs.</td>
+<td><code>Create a middleware in Next.js 14 to validate a JWT. use context7</code></td>
+</tr>
+<tr>
+<td><strong>Atlassian</strong></td>
+<td>Creates/edits Jira issues, publishes in Confluence, searches with JQL, without leaving the editor.</td>
+<td><code>Create an issue in INS titled "Fix timeout in RFQ"</code></td>
+</tr>
+<tr>
+<td><strong>GitHub</strong></td>
+<td>Manages repositories, issues, PRs, and branches from the agent.</td>
+<td><code>Open a PR with the changes from this session</code></td>
+</tr>
+<tr>
+<td><strong>Fetch</strong></td>
+<td>Reads arbitrary web pages for research or extracting information.</td>
+<td><code>Research the Stripe API on its docs page</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>[!tip] Skills vs MCPs</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Skills</th>
+<th>MCPs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Give the agent</td>
+<td>Knowledge</td>
+<td>Capabilities</td>
+</tr>
+<tr>
+<td>Activate</td>
+<td>When the task matches their domain</td>
+<td>When the agent needs an external tool</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>"Use this pattern for tests"</td>
+<td>"Query the Jira API"</td>
+</tr>
+<tr>
+<td>Format</td>
+<td><code>SKILL.md</code> file in the repo</td>
+<td>External MCP server</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<hr>
+<h2 id="instructions">Instructions</h2>
+<p>Copilot <em>instruction files</em> are Markdown files (<code>.instructions.md</code>) you add to your project to share knowledge between agents and programming modes. They resemble skills conceptually, but they affect context in a very different way.</p>
+<p>When I started with Copilot, instructions were my main tool. I filled files with coding conventions, preferred patterns, linting rules, everything I wanted the agent to "know" beforehand. And they worked well for establishing a baseline.</p>
+<p>But over time, especially when skills arrived, instructions began to make less sense to me. Skills offer the same thing in a more modular and portable way. Most importantly, they activate only when they apply instead of always being loaded. (Obviously, depending on <code>applyTo</code>.)</p>
+<h3 id="instructions-dont-scale">Instructions don't scale</h3>
+<p>You can have multiple instruction files, each with an <code>applyTo</code> that defines which files it applies to. The problem appears when:</p>
+<ol>
+<li><strong>Files are too long</strong> — Dozens of rules, conventions, and examples.</li>
+<li><strong>They apply to everything</strong> — Using <code>applyTo: "**"</code> injects them into every conversation, regardless of context.</li>
+<li><strong>They accumulate</strong> — Several broadly scoped files add up to hundreds or thousands of tokens before you've written a single word.</li>
+</ol>
+<p>What should work as dynamic context becomes static context. Always present, whether it takes up space or not.</p>
+<p>The context window is finite. Every token you spend on instructions is one less token for:</p>
+<ul>
+<li>Reading your source code.</li>
+<li>Analyzing errors.</li>
+<li>Reasoning about the task.</li>
+<li>Generating a quality response.</li>
+</ul>
+<p>If you saturate the context with generic instructions, the agent loses attention on what really matters: your current task. More instructions, less quality.</p>
+<h3 id="how-i-use-them">How I use them</h3>
+<p>My use of instruction files is almost minimal. A few bullet points, just to adjust little things the AI repeatedly does oddly or incorrectly. If I notice an annoying pattern, I add a single bullet point to correct it and don't add more context there. The idea is to make minimal corrections, not style manuals.</p>
+<p>One impressive thing about skills is that you can distribute them alongside other context artifacts the agent can use: small code snippets, more Markdown documents, and so on. A notable example is <a href="https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills"><code>vercel-labs/react-native-skills</code></a>, which is a single skill distributed with another folder of Markdown files serving as individual rules the agent can consult without loading them all into context.</p>
+<hr>
+<h2 id="context-window">Context window</h2>
+<p>The context window is the maximum number of tokens a model can process in a single conversation. This includes everything: system instructions, files read, your prompt, and the response generated. The window changes depending on the model you use. For example, Claude Opus 4.6 in GitHub Copilot has 128K tokens.</p>
+<p>Everything we've discussed (static and dynamic context, skills, MCPs, instructions) competes for space within this same window. If you quickly fill it with generic instructions or long conversations, the model has less space to think about what you're asking it to do.</p>
+<h3 id="the-6070-rule">The 60–70% rule</h3>
+<p>There is an informal consensus among programmers who work with AI agents: it's best to use at most 60–70% of the context window before opening a new chat. Beyond that point, quality degrades. The model starts to "forget" early context, loses precision, and generates more generic answers.</p>
+<blockquote>
+<p>[!example] Example: Claude Opus 4.6 (128K tokens)</p>
+<table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Tokens</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–40%</td>
+<td>0–51K</td>
+<td>Optimal zone. The model has plenty of room to reason.</td>
+</tr>
+<tr>
+<td>40–70%</td>
+<td>51–90K</td>
+<td>Functional zone. Quality remains, but it starts to cost more.</td>
+</tr>
+<tr>
+<td>70–100%</td>
+<td>90–128K</td>
+<td>Risk zone. Open a new chat.</td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<h3 id="auto-compaction">Auto-compaction</h3>
+<p>Tools like Copilot and OpenCode already have mechanisms that automatically compact context as the conversation approaches the limit. The agent summarizes or discards earlier parts to free space and keep working. It's useful, but it isn't magic. Compaction loses detail, so it's unwise to depend on it as your main strategy.</p>
+<hr>
+<h2 id="vibe-coding-vs-spec-driven">Vibe Coding vs Spec Driven</h2>
+<p>Originally, vibe coding as I understand it is a development workflow based on your AI tool's default <em>Agent Build</em> as the first and only step. As ideas come up, you use Build mode to develop code.</p>
+<p>This works well. But it can lead to disorder. Remember, context is king: if you have good skills, good prompts, and just the right instruction files, vibe coding works very well for projects in general.</p>
+<p>Collaborative projects are where friction begins. However, the next natural step toward order is the <em>Plan Mode → Agent Mode</em> pattern.</p>
+<p>We've all come to the conclusion that bouncing ideas off AI sometimes leads you to solve the problem yourself. <em>The rubber ducky effect.</em></p>
+<p>Now, for standardized, scalable, consistent development, there is Spec Driven Development. There are many approaches you can take, from using only Plan Mode and saving it to a Markdown file (Claude Code even added functionality to track your tasks in <code>.md</code> files), to using complete frameworks like <a href="https://github.com/github/spec-kit">github/spec-kit</a> or <a href="https://github.com/bmadcode/BMAD-METHOD">bmad</a>.</p>
+<h3 id="my-current-approach">My current approach</h3>
+<p>My way of doing Spec Driven development is through an agent I customized myself. A few lines of instructions in an agent help me create <code>.md</code> files in a <code>tasks/</code> folder, similar to what Claude Code does. For now, it's enough for me.</p>
+<p>I bounce ideas off my "task-builder" agent, using code references that improve the quality of the plan, and finally save it in a text <code>.md</code> file that helps me track the progress of my activities.</p>
+<p>It literally looks like a TODO list that the agent itself checks off:</p>
+<pre><code><span><span># TASK-042: Migrate notification service to serverless architecture</span></span>
+<span></span>
+<span><span>## Context</span></span>
+<span></span>
+<span><span>The current notification service runs in a dedicated ECS task.</span></span>
+<span><span>We want to move it to Lambda + SQS to reduce costs and simplify deployment.</span></span>
+<span></span>
+<span><span>## Tasks</span></span>
+<span></span>
+<span><span>-</span><span> [</span><span>x</span><span>] Define the SQS event schema for each notification type</span></span>
+<span><span>-</span><span> [</span><span>x</span><span>] Create Lambda handler with dead-letter queue</span></span>
+<span><span>-</span><span> [</span><span>x</span><span>] Migrate email templates to S3</span></span>
+<span><span>-</span><span> [ ] Implement retry policy with exponential backoff</span></span>
+<span><span>-</span><span> [ ] Add CloudWatch metrics by notification type</span></span>
+<span><span>-</span><span> [ ] Update integration tests</span></span>
+<span><span>-</span><span> [ ] Cleanup: remove old ECS task definition and security groups</span></span>
+<span></span>
+<span><span>## Notes</span></span>
+<span></span>
+<span><span>-</span><span> The infrastructure team confirmed that the Lambda concurrency limit is 500.</span></span>
+<span><span>-</span><span> Current templates use Handlebars and remain unchanged.</span></span></code></pre>
+<p>Once my tasks file is written using Opus 4.6, saved, and committed, I delegate implementation to Codex 5.3.</p>
+<p>When it's done, I return to Opus 4.6 and ask a simple question: audit whether the task is really complete or whether it detects drift in the implementation.</p>
+<p>If all goes well, I make the final commit with the implemented changes and delete the tasks file. To me, task files are disposable: they serve their purpose during development, and afterward I no longer need them.</p>
+<p>The workflow looks like this:</p>
+<p><img src="/images/como-utilizo-copilot-para-escribir-codigo/spec-driven-agent-flow-en.svg" alt="Spec-driven workflow with agents"></p>
+<h3 id="long-term-memories">Long-term memories</h3>
+<p>Another piece of my Spec Driven Development is long-term memory. Tools like spec-kit generate files called <a href="https://github.com/github/spec-kit?tab=readme-ov-file#2-establish-project-principles"><code>constitucion.md</code></a> where you document the project's pillars, and every generated task must satisfy them.</p>
+<p>I don't use all of spec-kit, only some parts. What I like for now is that it can be a technique for gradual adoption, because the learning curve of the full framework can be overwhelming.</p>
+<p>In my case, with my teams, the cycle works like this: every time a tasks document is completed (the documents come from Jira user stories), I try to use another agent called "memory-writer" to update the project's technical or architecture documentation. I also use Opus 4.6 for that documentation.</p>
+<p>The complete development cycle then looks like this:</p>
+<p><img src="/images/como-utilizo-copilot-para-escribir-codigo/spec-driven-agent-sdlc-en.svg" alt="Spec-driven development lifecycle with agents"></p>
+<p>I know there's a Claude Code plugin that maintains long-term memory. I haven't yet implemented anything to do RAG over my memories, but I think an MCP that provides a <a href="https://github.com/chroma-core/chroma-mcp">Vector DB</a> could help me extract specific information without loading the entire document into context.</p>
+<p>And here again, context is king.</p>
+<blockquote>
+<p>[!abstract] Tasks vs Memory</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tasks</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifecycle</td>
+<td>Created, executed, deleted</td>
+<td>Lives with the project</td>
+</tr>
+<tr>
+<td>Mutability</td>
+<td>Immutable (checked off, not edited)</td>
+<td>Mutable (evolves with each iteration)</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Disposable, backed by Git history</td>
+<td>Persistent in the repository</td>
+</tr>
+<tr>
+<td>Example</td>
+<td><code>TASK-042.md</code></td>
+<td><code>arquitectura.md</code>, <code>decisions.md</code></td>
+</tr>
+</tbody>
+</table>
+</blockquote>
+<hr>
+<h2 id="multi-agent-techniques">Multi-agent techniques</h2>
+<p>At this point we've established the foundations and rules of the game. Thanks to specs, we can distribute work that isn't interdependent. Task files must be executable with as little dependence on one another as possible. If you achieve that, you can scale the workflow.</p>
+<p>GitHub Copilot offers the ability to run agents both in the <a href="https://code.visualstudio.com/docs/copilot/agents/cloud-agents">cloud</a> and in the <a href="https://code.visualstudio.com/docs/copilot/agents/background-agents">background</a>, working in different worktrees. If our tasks are independent, we can ask Copilot to work on different branches and send us a PR when it finishes so we can review, approve, reject, or integrate it.</p>
+<p>This same technique is integrated into tools like <a href="https://openai.com/es-ES/codex/">OpenAI's Codex</a> and open-source tools like <a href="https://www.conductor.build/">Conductor</a> or <a href="https://opencode.ai/download">OpenCode UI</a>.</p>
+<p>But it's also something you can do yourself with a few commands and custom agent instructions. These tools simply provide better UIs for these new ways of working.</p>
+<p><img src="/images/como-utilizo-copilot-para-escribir-codigo/multi-agent-worktrees-en.svg" alt="Multi-agent workflow with worktrees"></p>
+<h3 id="going-deeper-into-multi-agent-patterns">Going deeper into multi-agent patterns</h3>
+<p>Ever since Anthropic's article on <a href="https://www.anthropic.com/news/disrupting-AI-espionage">how they disrupted an AI espionage operation</a>, I've tried to learn and improve my autonomous multi-agent development techniques. In another article focused on its <a href="https://www.anthropic.com/engineering/multi-agent-research-system">multi-agent research system</a>, Anthropic shows some concrete patterns for this kind of development.</p>
+<p>Anthropic describes a pattern in which a LeadResearcher orchestrates specialized subagents, each with its own execution context, shared memory, and an iterative research cycle:</p>
+<p><img src="/images/como-utilizo-copilot-para-escribir-codigo/Multi-Agent%20Research%20System%20-%20Anthropic.png" alt="Anthropic multi-agent research system"></p>
+<h4 id="workers-functional-subagents">Workers: functional subagents</h4>
+<p>For now, my stack looks like this. I usually have "worker" subagents in charge of functional tasks that don't require more context or research: running tests, extracting console output, executing scripts.</p>
+<p>These subagents help save the main agent's context because each creates its own execution context. The worker does its job, returns the result, and the main agent doesn't spend tokens on all that intermediate execution.</p>
+<h4 id="pipelines-high-level-orchestration">Pipelines: high-level orchestration</h4>
+<p>I also have high-level agents in charge of orchestration. For example, a pipeline like:</p>
+<blockquote>
+<p><strong>Challenger → Coder → Refactorer → Reviewer</strong></p>
+</blockquote>
+<p>It's a TDD workflow oriented toward agents. The Challenger writes the tests or defines the criteria, the Coder implements, the Refactorer cleans up, and the Reviewer audits.</p>
+<h4 id="routers-domain-specialization">Routers: domain specialization</h4>
+<p>You can also have router models: a Coder that routes to different subagents or skills depending on the type of task. If you want it to take on the archetype of an FE developer, React developer, QA, Tester, and so on, subagents create specific execution contexts that make them specialists in a subject.</p>
+<p><img src="/images/como-utilizo-copilot-para-escribir-codigo/multi-agent-router-en.svg" alt="Multi-agent router pattern"></p>
+<h4 id="competing-solutions">Competing Solutions</h4>
+<p>Another pattern I like is to open multiple subagents that implement the same solution using different models or approaches, and at the end have a reviewer choose the best one. It's like holding a contest between agents: each attacks the problem from its own angle, and the final reviewer compares the results and picks the best.</p>
+<p><img src="/images/como-utilizo-copilot-para-escribir-codigo/competing-solutions-en.svg" alt="Competing solutions pattern"></p>
+<h4 id="agents-as-pipelines">Agents as pipelines</h4>
+<p>I now see my custom agents more as pipelines, as if they were CI/CD. They're pipelines for orchestrating workflows, and skills, memory, and tasks are everything that makes them rich in context.</p>
+<hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>Since Copilot, GPT-3, and company appeared, workflows have evolved in a direction that, for me, comes down to this: how to stop copying and pasting with the model and instead let the model get as close as possible to what we want it to achieve. Today, with skills, MCPs, specs, memories, and multi-agent pipelines, that distance is getting shorter.</p>
+<p>But the curious thing is that writing code with AI agents increasingly resembles simply writing good code. The same longstanding best practices still rule: modular, reusable, documented, tested code. What changed is who executes them and how fast.</p>
+<p>In the end, AI only got engineers to finally write their tests and documentation, break their train of thought into clear steps, and put all of that into a resource anyone can understand.</p>
+<p>What a surprise, right?</p></div></div></div></article></main><aside class="site-sidebar" aria-label="About Jerome and other links"><section class="aero-panel profile-panel"><h2 class="panel-heading">My profile</h2><div class="profile-content"><div class="profile-orb" aria-hidden="true">JO</div><a class="aero-button" href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/">View LinkedIn</a></div></section><section class="aero-panel"><h2 class="panel-heading">Explore</h2><ul class="sidebar-links"><li><a href="/en">Home<img src="/images/aero/oxygen/go-home.png" alt="" width="24" height="24"></a></li><li><a href="/en/blog">All articles</a></li><li><a href="https://github.com/jerolan">GitHub</a></li><li><a href="https://twitter.com/sediceyerom">Twitter</a></li></ul></section><section class="aero-panel panel-green"><h2 class="panel-heading">Hobbies and communities</h2><ul class="sidebar-links"><li><a href="https://www.facebook.com/javascriptmerida/">JavaScript Merida<img src="/images/aero/oxygen/applications-internet.png" alt="" width="24" height="24"></a></li><li><a href="https://www.awayfromjs.dev/">Away from JavaScript</a></li><li><a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a></li></ul></section><section class="aero-panel"><h2 class="panel-heading">Elsewhere</h2><ul class="sidebar-links"><li><a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">React In Theory</a></li><li><a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">Trabajando con Monorepos (Spanish)</a></li></ul></section></aside></div><footer class="site-footer"><div class="footer-top"><p>Jerome Olvera · Personal site</p><a href="#top">Back to top</a></div><p class="resource-credit">Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>. Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.<a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.</p></footer></div></body></html>

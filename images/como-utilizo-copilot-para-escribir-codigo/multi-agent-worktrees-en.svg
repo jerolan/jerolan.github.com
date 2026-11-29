@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1570" width="480" height="1570" role="img" aria-labelledby="title desc">
+  <title id="title">Multi-agent workflow with worktrees</title>
+  <desc id="desc">A spec distributes independent tasks to three agents in separate worktrees and branches. Each produces a pull request for human review before integration into main.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#506b7c"/></marker></defs>
+  <g fill="none" stroke="#506b7c" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)">
+    <path d="M 240 110 V 150 H 55 V 225 H 110"/>
+    <path d="M 240 260 V 310"/>
+    <path d="M 240 390 V 440"/>
+    <path d="M 345 475 H 425 V 1290 H 240 V 1320"/>
+    <path d="M 240 110 V 150 H 55 V 585 H 110"/>
+    <path d="M 240 620 V 670"/>
+    <path d="M 240 750 V 800"/>
+    <path d="M 345 835 H 425 V 1290 H 240 V 1320"/>
+    <path d="M 240 110 V 150 H 55 V 945 H 110"/>
+    <path d="M 240 980 V 1030"/>
+    <path d="M 240 1110 V 1160"/>
+    <path d="M 345 1195 H 425 V 1290 H 240 V 1320"/>
+    <path d="M 240 1410 V 1460"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <rect x="90" y="30" width="300" height="80" rx="12" fill="#7435e5"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="63">Spec with</tspan><tspan x="240" y="91">independent tasks</tspan></text>
+    <rect x="110" y="190" width="260" height="70" rx="12" fill="#5c5ce8"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="232">Task 1</tspan></text>
+    <rect x="110" y="310" width="260" height="80" rx="12" fill="#a05a00"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="343">Agent 1</tspan><tspan x="240" y="371">worktree / branch A</tspan></text>
+    <rect x="135" y="440" width="210" height="70" rx="12" fill="#3479e4"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="482">PR #1</tspan></text>
+    <rect x="110" y="550" width="260" height="70" rx="12" fill="#5c5ce8"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="592">Task 2</tspan></text>
+    <rect x="110" y="670" width="260" height="80" rx="12" fill="#a05a00"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="703">Agent 2</tspan><tspan x="240" y="731">worktree / branch B</tspan></text>
+    <rect x="135" y="800" width="210" height="70" rx="12" fill="#3479e4"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="842">PR #2</tspan></text>
+    <rect x="110" y="910" width="260" height="70" rx="12" fill="#5c5ce8"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="952">Task 3</tspan></text>
+    <rect x="110" y="1030" width="260" height="80" rx="12" fill="#a05a00"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="1063">Agent 3</tspan><tspan x="240" y="1091">worktree / branch C</tspan></text>
+    <rect x="135" y="1160" width="210" height="70" rx="12" fill="#3479e4"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="1202">PR #3</tspan></text>
+    <rect x="65" y="1320" width="350" height="90" rx="12" fill="#c92577"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="1358">You: review,</tspan><tspan x="240" y="1386">approve or reject</tspan></text>
+    <rect x="95" y="1460" width="290" height="70" rx="12" fill="#007e59"/>
+    <text fill="#fff" font-size="21" font-weight="600"><tspan x="240" y="1502">Integrate into main</tspan></text>
+  </g>
+</svg>

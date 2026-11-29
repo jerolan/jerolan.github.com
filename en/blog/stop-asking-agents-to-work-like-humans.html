@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="follow, index"><meta name="theme-color" content="#0875b0"><script>(() => {
+  const key = "dark-mode-enabled";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      return saved === "true" ? "dark" : saved === "false" ? "light" : "system";
+    } catch {
+      return root.dataset.themePreference || "system";
+    }
+  };
+
+  let toggle;
+  function apply(preference) {
+    const dark = preference === "dark" || (preference === "system" && media.matches);
+    root.classList.toggle("dark", dark);
+    root.dataset.themePreference = preference;
+    themeColor.content = dark ? "#091725" : "#0875b0";
+
+    if (toggle) {
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
+      toggle.querySelector(".theme-toggle-label").textContent = label;
+    }
+  }
+
+  const sync = () => apply(readPreference());
+  sync();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.querySelector(".theme-toggle");
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark ? "dark" : "light");
+      try {
+        window.localStorage.setItem(key, String(dark));
+      } catch {
+        // The theme still works for this page when storage is unavailable.
+      }
+    });
+
+    media.addEventListener("change", () => {
+      if (root.dataset.themePreference === "system") sync();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  });
+})();
+</script><title>Stop asking agents to work like humans | Jerome Olvera</title><meta name="description" content="A reflection on rethinking our workflows for developing software with agents."><link rel="canonical" href="https://jerolan.github.io/en/blog/stop-asking-agents-to-work-like-humans"><link rel="alternate" hreflang="es" href="https://jerolan.github.io/blog/deja-de-pedirle-a-los-agentes-que-imiten-a-los-humanos"><link rel="alternate" hreflang="en" href="https://jerolan.github.io/en/blog/stop-asking-agents-to-work-like-humans"><meta property="og:site_name" content="Jerome Olvera"><meta property="og:description" content="A reflection on rethinking our workflows for developing software with agents."><meta property="og:image" content="https://jerolan.github.io/images/aero/longhorn.jpg"><meta name="twitter:title" content="Stop asking agents to work like humans"><meta name="twitter:description" content="A reflection on rethinking our workflows for developing software with agents."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sediceyerom"><script async src="https://www.googletagmanager.com/gtag/js?id=398760427"></script><script>(function(){const analyticsId = "398760427";
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        })();</script><link rel="stylesheet" href="/_astro/Site.BxBowdzw.css"><style>.markdown{color:#244b60;overflow-wrap:anywhere;font-size:1.125rem;line-height:1.65}.markdown>:first-child{margin-top:0}.markdown>:last-child{margin-bottom:0}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.75rem 0}.markdown ul,.markdown ol{padding-left:1.75rem}.markdown ul{list-style:outside}.markdown ol{list-style:decimal}.markdown li+li{margin-top:.5rem}.markdown blockquote{background:#eef7fa;border-left:.25rem solid #74b9d2;padding:.75rem 1rem}.markdown blockquote>:first-child{margin-top:0}.markdown blockquote>:last-child{margin-bottom:0}.markdown h2,.markdown h3,.markdown h4{color:#174f70;overflow-wrap:anywhere;margin:2.75rem 0 1rem;font-weight:700;line-height:1.25}.markdown h2{font-size:clamp(1.5rem,4vw,2rem)}.markdown h3{font-size:clamp(1.25rem,3vw,1.5rem)}.markdown h4{font-size:1.125rem}.markdown a{color:#006da7;text-underline-offset:.15em;text-decoration:underline .08em}.markdown a:hover{color:#004d79}.markdown a:focus-visible{outline-offset:3px;border-radius:.125rem;outline:2px solid #006da7}.markdown pre{color:#194c68;-moz-tab-size:2;-o-tab-size:2;tab-size:2;white-space:pre;-webkit-overflow-scrolling:touch;background:#edf5f8;border-radius:.25rem;max-width:100%;padding:1.25rem;overflow:auto}.markdown pre code{font-family:Aero Mono,Consolas,monospace;font-size:.9em}.markdown :not(pre)>code{color:#194c68;overflow-wrap:anywhere;background:#edf5f8;border-radius:.2rem;padding:.1em .3em}.markdown img{max-width:100%;height:auto;margin:2rem auto;display:block}.markdown table{border-collapse:collapse;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:2rem 0;display:block;overflow-x:auto}.markdown th,.markdown td{text-align:left;vertical-align:top;border:1px solid #c3dce7;padding:.65rem .85rem}.markdown th{color:#174f70;background:#edf7fa;font-weight:700}.markdown tbody tr:nth-child(2n){background:#f5fafc}@media (width<=640px){.markdown{font-size:1rem;line-height:1.65}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.5rem 0}.markdown pre{padding:1rem}.markdown th,.markdown td{padding:.5rem .65rem}}html.dark .markdown{color:#d9e8f1}html.dark .markdown blockquote{color:#d9e8f1;background:#172f42;border-left-color:#4fb6cc}html.dark .markdown h2,html.dark .markdown h3,html.dark .markdown h4{color:#a8e7f5}html.dark .markdown a{color:#81d9f5}html.dark .markdown a:hover{color:#c2f0ff}html.dark .markdown a:focus-visible{outline-color:#9ceeff;box-shadow:0 0 0 2px #112638}html.dark .markdown pre,html.dark .markdown :not(pre)>code{color:#d3edf5;background:#091a29}html.dark .markdown th,html.dark .markdown td{border-color:#35576b}html.dark .markdown th{color:#edfbff;background:linear-gradient(#2d6d81,#1d4c62 50%,#15394d 52%,#286176)}html.dark .markdown tbody tr:nth-child(2n){background:#172e40}
+</style></head><body id="top"><a href="#contenido" class="skip-link">Skip to content</a><div class="site-frame"><header class="site-header"><div class="header-glass"><div class="site-identity"><a href="/en" class="site-name">Jerome Olvera</a><p class="site-role">Software Engineer</p></div><button type="button" class="theme-toggle" aria-label="Switch to Dark Aero" aria-pressed="false" title="Switch to Dark Aero" data-light-label="Light Aero" data-dark-label="Dark Aero" data-theme-action="Switch to" data-astro-cid-l6lhmie6><svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-l6lhmie6><g class="theme-sun" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" data-astro-cid-l6lhmie6></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" data-astro-cid-l6lhmie6></path></g><path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" data-astro-cid-l6lhmie6></path></svg><span class="theme-toggle-label" data-astro-cid-l6lhmie6>Dark Aero</span></button></div><nav class="site-navigation" aria-label="Main navigation"><a href="/en">Home</a><a href="/en/blog" aria-current="page">Articles</a><a href="https://github.com/jerolan" class="desktop-nav-link">GitHub</a><a href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/" class="desktop-nav-link">LinkedIn</a><a href="https://twitter.com/sediceyerom" class="desktop-nav-link">Twitter</a><a href="/blog/deja-de-pedirle-a-los-agentes-que-imiten-a-los-humanos" lang="es" hreflang="es">Español</a></nav></header><div class="site-layout"><main id="contenido" class="page-content" tabindex="-1"><nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en">Home</a></li><li aria-hidden="true">/</li><li><a href="/en/blog">Articles</a></li><li aria-hidden="true">/</li><li aria-current="page">Stop asking agents to work like humans</li></ol></nav><article class="aero-panel article-panel"><div class="panel-heading">Article</div><div class="article-panel-body"><h1 class="article-heading">Stop asking agents to work like humans</h1><p class="article-meta"><span>Jerome Olvera</span><span aria-hidden="true">·</span><time datetime="2026-11-04">Nov 4, 2026</time></p><div class="article-content"><figure class="article-cover"><div class="relative aspect-video w-full overflow-hidden"><img src="/images/aero/longhorn.jpg" alt="Green grass in the foreground" loading="lazy" decoding="async" class="object-contain object-center" style="position:absolute;inset:0;width:100%;height:100%"></div><figcaption>Green grass in the foreground</figcaption></figure><div class="markdown"><h2 id="background">Background</h2>
+<p>To start, I want to go back to when we developers discovered ChatGPT, around the GPT-3.5 generation and the transition to GPT-4.</p>
+<p>We began to realize that, in addition to writing code for us, which we copied and pasted from ChatGPT back then, it could also handle other documentation work we used to do: generating reports, making presentations, filling out documents for managers and other teams, and writing project documentation, technical documentation, and technical designs.</p>
+<p>I remember several people on the team starting to write user stories and epics that might originally have been vaguely defined. Many people wanted highly specified user stories. Although the original authors of these Agile techniques might consider that bad practice, development teams were asking for very extensive definitions within user stories.</p>
+<p>And that's where one of the great abilities of LLMs comes in: writing a lot, right? To this day, that's also one of the biggest points of controversy. You ask one thing, and it ends up giving you a mini-article for every answer.</p>
+<p>The next natural step was to start bringing agents into the workflow. Many applications began integrating their own chatbots. You'd open the chatbot and suddenly have something very similar to ChatGPT inside a company's website.</p>
+<p>The supposed advantage of these agents inside those applications was that they were connected to the company's information. They could solve problems or perform tasks for you related to that context.</p>
+<p>Context is basically always king when we talk about agents. Anything that helps give an agent the most appropriate context will help it do its best work.</p>
+<h2 id="when-the-agent-imitates-our-work">When the agent imitates our work</h2>
+<p>That's where we began delegating work to agents that imitated other humans. We had little agents that acted as our project managers, product managers, technical writers, and so on. All the work the human didn't want to do writing extensive documentation ended up being done by the agent.</p>
+<p>And we've reached the point where today we even refuse to read agent-generated text. Writing remains one of the ways we communicate with other humans. So when someone sees that another person is offering them AI-written content, they may reject it. We don't all react the same way, but for some people, reading the first few sentences of an article written 100% by AI is enough to trigger immediate rejection.</p>
+<h2 id="documentation-as-part-of-the-workflow">Documentation as part of the workflow</h2>
+<p><img src="/images/agentes-humanos/flujo.png" alt="Two agents exchange work through people and a stack of documents."></p>
+<p>This is where a turning point appears in how we write code or work with agents. We start to reconsider what the agent should be doing for us if, in the end, we're using its output as a crutch to make it behave like a human.</p>
+<p>Let me explain. To carry out a programming task, for example, your organization probably uses the agent to define user stories, epics, or whatever framework you use to work. You have it write technical designs to present to a manager, seek approval, share with the team, and begin implementation, which the agent will once again be doing.</p>
+<p>All that intermediate documentation was created as a crutch to introduce the agent into your workflow. Some people use it as an excuse to call it human in the loop.</p>
+<p>My argument, or my thesis, is that it's wrong to put the agent to work as a crutch for doing what humans are doing. What we should actually be doing is eliminating processes that no longer need a human in the middle, or stop forcing ourselves to interfere in the agent's work.</p>
+<p>Agent work has changed dramatically since the beginning of 2026. Reading <a href="/en/blog/using-copilot-to-write-code">the last article I wrote about how I work with agents</a>, I can see that it became completely outdated in less than a year. And that was the second time I'd written that article.</p>
+<p>This time, then, I want to rethink what we ask the agent to do in imitation of humans, as a crutch for things we still don't know how to remove from our process. This is one of the most significant changes we'll soon be seeing. When I read this article again in about six months, I'll probably realize these practices have also become outdated.</p>
+<h2 id="comments-and-explanations-that-repeat-the-code">Comments and explanations that repeat the code</h2>
+<p>Among these practices, we can also talk about how we used to write code. I remember asking an agent to take a class and fill it with lots of documentation, JSDoc comments or XMLDocs in the case of .NET, simply because I liked how it looked and found that kind of code more readable, not because I was actually reading those comments. Comments that quickly become outdated when they merely imitate or describe what the code does.</p>
+<p>Here's a very important point. When we ask an agent to explain a class or a program, it usually does so in a very tautological way. It's basically what's written in the code, but in whatever language you speak, English or Spanish. If the code changes, the narrative changes. If you ask the agent to explain code, it won't give you a great explanation. It will just repeat what's written in the code. You need to find techniques that get the agent to give you an explanation with real value.</p>
+<p>A great explanation doesn't imitate what the code does. I might as well read the code directly. The same is true of good tests: they don't need to imitate the implementation.</p>
+<p>That's where good test design also comes in, because if the code changes through a refactor, the tests shouldn't change, just as the explanation shouldn't change.</p>
+<p>So everything we wrote in agent-generated XML documents was also just tokens burned during development. Let's rethink our programming practices, because it starts to make less sense for the code itself to include those XML comments, documentation headers, and so on, when you can simply ask the agent directly.</p>
+<p>I was really excited about a project called OpenWiki, which you could give a codebase and it would generate documentation for it. But now that I think about it, even those projects lose their purpose. After all, who's going to read that documentation? Absolutely nobody. It's even better for the agent to read the code directly.</p>
+<p>If you want to ask the agent to implement a library, give it the repository.</p>
+<h2 id="documentation-that-provides-context">Documentation that provides context</h2>
+<p><img src="/images/agentes-humanos/contexto.png" alt="One explanation repeats the code; another connects it to business rules."></p>
+<p>That doesn't mean we should eliminate all documentation, comments, and other artifacts around the code, such as technical designs. Again, it's about rethinking them.</p>
+<p>Something that is well justified, as in the example above: if the code changes and the explanation doesn't, then the explanation makes sense. Often, the explanation needs to accompany the code to make sense of how different components can fit together.</p>
+<p>This might be domain or business context: things the agent can't simply look up and see because they live in the minds of stakeholders and business owners. So you give the agent that additional context so it understands the purpose of its work.</p>
+<h2 id="planning-and-artifacts-for-agents">Planning and artifacts for agents</h2>
+<p>Among other practices, Matt Pocock has a pack of skills. It includes a process for generating specifications, tickets, and other artifacts for an agent to work from.</p>
+<p>As I said, that doesn't mean we eliminate all the Jira tickets we had on our board. But today, planning and refinement practices may lose their purpose, because you can give the agent extremely complex work, refine it using modern agentic development practices like those in pstack by poteto or those by Matt Pocock, clarify the agent's assumptions, and finally let it execute.</p>
+<p>Even the artifacts generated by these skills aren't necessarily meant for humans to read. They're made to give the agent context for its execution and ultimately end up being disposable. In some cases, again, there is context and documentation that will accompany the code long term, but not necessarily all these explanations.</p>
+<p>So having the agent act like a person, creating tickets, documentation, and technical designs, loses its purpose and just burns money. It still makes sense to write human things for other humans.</p>
+<h2 id="verification-and-reusable-tools">Verification and reusable tools</h2>
+<p><img src="/images/agentes-humanos/verificacion.png" alt="Three agents use a shared tool to verify an application."></p>
+<p>But keeping ourselves from interfering in agents' work also means giving them what they need to work. As <a href="https://x.com/poteto/status/2094457600259842065">Lauren explains with pstack</a>, if the agent has no way to verify what it did, the human ends up becoming the verification mechanism for every change.</p>
+<p>That's where we can start thinking about reusable tools and knowledge: something we build once and the agent can then reuse to understand the project, run the application, and check its work.</p>
+<p>And I think that's the point. We don't need to keep every step in our process just because that's how we worked before. We need to understand what problem it solved and find a way to solve it now that we're also working with agents.</p>
+<hr>
+<p><em>Cover: <a href="https://frutigeraeroarchive.org/images/backgrounds/longhorn.jpg">Frutiger Aero Archive</a>.</em></p>
+<p><em>Illustrations generated with artificial intelligence using <a href="https://github.com/jerolan/shapeup-illustrations">shapeup-illustrations</a>, with visual references from <a href="https://basecamp.com/shapeup">Shape Up</a> by Ryan Singer and Basecamp.</em></p></div></div></div></article></main><aside class="site-sidebar" aria-label="About Jerome and other links"><section class="aero-panel profile-panel"><h2 class="panel-heading">My profile</h2><div class="profile-content"><div class="profile-orb" aria-hidden="true">JO</div><a class="aero-button" href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/">View LinkedIn</a></div></section><section class="aero-panel"><h2 class="panel-heading">Explore</h2><ul class="sidebar-links"><li><a href="/en">Home<img src="/images/aero/oxygen/go-home.png" alt="" width="24" height="24"></a></li><li><a href="/en/blog">All articles</a></li><li><a href="https://github.com/jerolan">GitHub</a></li><li><a href="https://twitter.com/sediceyerom">Twitter</a></li></ul></section><section class="aero-panel panel-green"><h2 class="panel-heading">Hobbies and communities</h2><ul class="sidebar-links"><li><a href="https://www.facebook.com/javascriptmerida/">JavaScript Merida<img src="/images/aero/oxygen/applications-internet.png" alt="" width="24" height="24"></a></li><li><a href="https://www.awayfromjs.dev/">Away from JavaScript</a></li><li><a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a></li></ul></section><section class="aero-panel"><h2 class="panel-heading">Elsewhere</h2><ul class="sidebar-links"><li><a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">React In Theory</a></li><li><a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">Trabajando con Monorepos (Spanish)</a></li></ul></section></aside></div><footer class="site-footer"><div class="footer-top"><p>Jerome Olvera · Personal site</p><a href="#top">Back to top</a></div><p class="resource-credit">Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>. Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.<a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.</p></footer></div></body></html>

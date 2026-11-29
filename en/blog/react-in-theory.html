@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="follow, index"><meta name="theme-color" content="#0875b0"><script>(() => {
+  const key = "dark-mode-enabled";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      return saved === "true" ? "dark" : saved === "false" ? "light" : "system";
+    } catch {
+      return root.dataset.themePreference || "system";
+    }
+  };
+
+  let toggle;
+  function apply(preference) {
+    const dark = preference === "dark" || (preference === "system" && media.matches);
+    root.classList.toggle("dark", dark);
+    root.dataset.themePreference = preference;
+    themeColor.content = dark ? "#091725" : "#0875b0";
+
+    if (toggle) {
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
+      toggle.querySelector(".theme-toggle-label").textContent = label;
+    }
+  }
+
+  const sync = () => apply(readPreference());
+  sync();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.querySelector(".theme-toggle");
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark ? "dark" : "light");
+      try {
+        window.localStorage.setItem(key, String(dark));
+      } catch {
+        // The theme still works for this page when storage is unavailable.
+      }
+    });
+
+    media.addEventListener("change", () => {
+      if (root.dataset.themePreference === "system") sync();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  });
+})();
+</script><title>React in theory | Jerome Olvera</title><meta name="description" content="Something might replace React as a library in the future, but I trust that React's `model` will prevail for much longer."><link rel="canonical" href="https://jerolan.github.io/en/blog/react-in-theory"><link rel="alternate" hreflang="es" href="https://jerolan.github.io/blog/react-in-theory"><link rel="alternate" hreflang="en" href="https://jerolan.github.io/en/blog/react-in-theory"><meta property="og:site_name" content="Jerome Olvera"><meta property="og:description" content="Something might replace React as a library in the future, but I trust that React's `model` will prevail for much longer."><meta property="og:image" content="https://jerolan.github.io/images/react-in-theory.jpg"><meta name="twitter:title" content="React in theory"><meta name="twitter:description" content="Something might replace React as a library in the future, but I trust that React's `model` will prevail for much longer."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sediceyerom"><script async src="https://www.googletagmanager.com/gtag/js?id=398760427"></script><script>(function(){const analyticsId = "398760427";
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        })();</script><link rel="stylesheet" href="/_astro/Site.BxBowdzw.css"><style>.markdown{color:#244b60;overflow-wrap:anywhere;font-size:1.125rem;line-height:1.65}.markdown>:first-child{margin-top:0}.markdown>:last-child{margin-bottom:0}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.75rem 0}.markdown ul,.markdown ol{padding-left:1.75rem}.markdown ul{list-style:outside}.markdown ol{list-style:decimal}.markdown li+li{margin-top:.5rem}.markdown blockquote{background:#eef7fa;border-left:.25rem solid #74b9d2;padding:.75rem 1rem}.markdown blockquote>:first-child{margin-top:0}.markdown blockquote>:last-child{margin-bottom:0}.markdown h2,.markdown h3,.markdown h4{color:#174f70;overflow-wrap:anywhere;margin:2.75rem 0 1rem;font-weight:700;line-height:1.25}.markdown h2{font-size:clamp(1.5rem,4vw,2rem)}.markdown h3{font-size:clamp(1.25rem,3vw,1.5rem)}.markdown h4{font-size:1.125rem}.markdown a{color:#006da7;text-underline-offset:.15em;text-decoration:underline .08em}.markdown a:hover{color:#004d79}.markdown a:focus-visible{outline-offset:3px;border-radius:.125rem;outline:2px solid #006da7}.markdown pre{color:#194c68;-moz-tab-size:2;-o-tab-size:2;tab-size:2;white-space:pre;-webkit-overflow-scrolling:touch;background:#edf5f8;border-radius:.25rem;max-width:100%;padding:1.25rem;overflow:auto}.markdown pre code{font-family:Aero Mono,Consolas,monospace;font-size:.9em}.markdown :not(pre)>code{color:#194c68;overflow-wrap:anywhere;background:#edf5f8;border-radius:.2rem;padding:.1em .3em}.markdown img{max-width:100%;height:auto;margin:2rem auto;display:block}.markdown table{border-collapse:collapse;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:2rem 0;display:block;overflow-x:auto}.markdown th,.markdown td{text-align:left;vertical-align:top;border:1px solid #c3dce7;padding:.65rem .85rem}.markdown th{color:#174f70;background:#edf7fa;font-weight:700}.markdown tbody tr:nth-child(2n){background:#f5fafc}@media (width<=640px){.markdown{font-size:1rem;line-height:1.65}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.5rem 0}.markdown pre{padding:1rem}.markdown th,.markdown td{padding:.5rem .65rem}}html.dark .markdown{color:#d9e8f1}html.dark .markdown blockquote{color:#d9e8f1;background:#172f42;border-left-color:#4fb6cc}html.dark .markdown h2,html.dark .markdown h3,html.dark .markdown h4{color:#a8e7f5}html.dark .markdown a{color:#81d9f5}html.dark .markdown a:hover{color:#c2f0ff}html.dark .markdown a:focus-visible{outline-color:#9ceeff;box-shadow:0 0 0 2px #112638}html.dark .markdown pre,html.dark .markdown :not(pre)>code{color:#d3edf5;background:#091a29}html.dark .markdown th,html.dark .markdown td{border-color:#35576b}html.dark .markdown th{color:#edfbff;background:linear-gradient(#2d6d81,#1d4c62 50%,#15394d 52%,#286176)}html.dark .markdown tbody tr:nth-child(2n){background:#172e40}
+</style></head><body id="top"><a href="#contenido" class="skip-link">Skip to content</a><div class="site-frame"><header class="site-header"><div class="header-glass"><div class="site-identity"><a href="/en" class="site-name">Jerome Olvera</a><p class="site-role">Software Engineer</p></div><button type="button" class="theme-toggle" aria-label="Switch to Dark Aero" aria-pressed="false" title="Switch to Dark Aero" data-light-label="Light Aero" data-dark-label="Dark Aero" data-theme-action="Switch to" data-astro-cid-l6lhmie6><svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-l6lhmie6><g class="theme-sun" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" data-astro-cid-l6lhmie6></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" data-astro-cid-l6lhmie6></path></g><path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" data-astro-cid-l6lhmie6></path></svg><span class="theme-toggle-label" data-astro-cid-l6lhmie6>Dark Aero</span></button></div><nav class="site-navigation" aria-label="Main navigation"><a href="/en">Home</a><a href="/en/blog" aria-current="page">Articles</a><a href="https://github.com/jerolan" class="desktop-nav-link">GitHub</a><a href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/" class="desktop-nav-link">LinkedIn</a><a href="https://twitter.com/sediceyerom" class="desktop-nav-link">Twitter</a><a href="/blog/react-in-theory" lang="es" hreflang="es">Español</a></nav></header><div class="site-layout"><main id="contenido" class="page-content" tabindex="-1"><nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en">Home</a></li><li aria-hidden="true">/</li><li><a href="/en/blog">Articles</a></li><li aria-hidden="true">/</li><li aria-current="page">React in theory</li></ol></nav><article class="aero-panel article-panel"><div class="panel-heading">Article</div><div class="article-panel-body"><h1 class="article-heading">React in theory</h1><p class="article-meta"><span>Jerome Olvera</span><span aria-hidden="true">·</span><time datetime="2022-01-09">Jan 9, 2022</time></p><div class="article-content"><figure class="article-cover"><div class="relative aspect-video w-full overflow-hidden"><img src="/images/react-in-theory.jpg" alt="Selective-focus photograph of multicolored confetti – free texture image on Unsplash by @ninjason" loading="lazy" decoding="async" class="object-contain object-center" style="position:absolute;inset:0;width:100%;height:100%"></div><figcaption>Selective-focus photograph of multicolored confetti – free texture image on Unsplash by @ninjason</figcaption></figure><div class="markdown"><blockquote>
+<p>This post was originally published for <a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">Yellowme as React In Theory</a>.</p>
+</blockquote>
+<p>Some time ago, while I was reading Twitter as Vue was gaining popularity, the community asked Dan Abramov, "The React Guru" since React 16, whether he thought React as a library would ever be replaced by an alternative, pointing at the time to Vue.</p>
+<p>He replied that it was possible something might replace React as a library in the future, but he trusted that React's <code>model</code> would prevail for much longer.</p>
+<h2 id="what-is-the-react-model">What is the React “model”?</h2>
+<p>The explanation here is based on a "formalized" description in the <a href="https://github.com/reactjs/react-basic">"react-basic" repository</a>. It also explains that this is an attempt at a mental model of how the internal mechanism "works," but that in practice, as with everything, it is a little more complex.</p>
+<h3 id="transformation">Transformation</h3>
+<blockquote>
+<p>The central premise of React is that user interfaces are simply a projection of data into a "different shape." The same input gives the same output. A simple pure function.</p>
+</blockquote>
+<p>I've read the quoted phrase from several authors, such as Erick Eliot and the React Core Team itself. We write functions all the time when developing software, functions that transform arguments into a "derivation" of those arguments as a response.</p>
+<p>In React we can have:</p>
+<pre><code><span><span>function</span><span> Greeting</span><span>({ </span><span>name</span><span> }) {</span></span>
+<span><span>  return</span><span> &#x3C;</span><span>p</span><span>>{</span><span>`Hello, ${</span><span>name</span><span>}`</span><span>}&#x3C;/</span><span>p</span><span>>;</span></span>
+<span><span>}</span></span></code></pre>
+<p>And this can be perfectly equivalent to:</p>
+<pre><code><span><span>function</span><span> greeting</span><span>(</span><span>name</span><span>) {</span></span>
+<span><span>  return</span><span> `Hello, ${</span><span>name</span><span>}`</span><span>;</span></span>
+<span><span>}</span></span></code></pre>
+<p>React keeps the essence of programming in plain JavaScript code.</p>
+<h3 id="abstraction">Abstraction</h3>
+<p>All software problems are solved with <a href="https://es.wikipedia.org/wiki/Indirecci%C3%B3n">indirection</a>. This is the ability to refer to data in a way other than by its value, and React applies this technique very transparently.</p>
+<p>Returning to the example above, the <code>Greeting</code> function (component) lets us refer to it without thinking about whether it is actually a DOM element or a React element. From its name and arguments, we know it might present a greeting to the name supplied as an argument.</p>
+<h3 id="composition">Composition</h3>
+<p>Composition is the essence of programming: taking a problem and dividing it into smaller parts, then building a complete solution by combining small solutions.</p>
+<blockquote>
+<p>In my first high school programming class, I was told that software development is “the act of breaking a complex problem down into smaller problems, and composing simple solutions to form a complete solution to the complex problem.” — Erick Eliot</p>
+</blockquote>
+<p>React gives us the ability to develop complex interfaces from small reusable UI elements.</p>
+<pre><code><span><span>function</span><span> Header</span><span>() {</span></span>
+<span><span>  // we assume that we have a function</span></span>
+<span><span>  // from which we get a user</span></span>
+<span><span>  // in our application</span></span>
+<span><span>  const</span><span> user</span><span> =</span><span> useUser</span><span>();</span></span>
+<span></span>
+<span><span>  // without having to modify the behavior</span></span>
+<span><span>  // of Greeting we can use the same element</span></span>
+<span><span>  // in different parts of our application</span></span>
+<span><span>  return</span><span> (</span></span>
+<span><span>    &#x3C;</span><span>div</span><span>></span></span>
+<span><span>      &#x3C;</span><span>Greeting</span><span> name</span><span>=</span><span>{user.name} /></span></span>
+<span><span>      &#x3C;</span><span>nav</span><span>></span></span>
+<span><span>        &#x3C;</span><span>a</span><span> href</span><span>=</span><span>"/profile"</span><span>>Profile&#x3C;/</span><span>a</span><span>></span></span>
+<span><span>      &#x3C;/</span><span>nav</span><span>></span></span>
+<span><span>    &#x3C;/</span><span>div</span><span>></span></span>
+<span><span>  );</span></span>
+<span><span>}</span></span></code></pre>
+<h3 id="state">State</h3>
+<p>When I look at other libraries similar to React, the most interesting thing is always their "proposal" for handling application state.</p>
+<p>UIs could be pure projections of data sent from any source to clients, but there is an intermediary we cannot control: the user. "State" could be the combination of the data in our application and user interactions.</p>
+<p>Among the advantages is the ability to "travel through time" by knowing the state of the application at a given point. These patterns are strongly represented in libraries such as Redux.</p>
+<p>A single function is responsible for combining user interactions and application data:</p>
+<pre><code><span><span>function</span><span> countReducer</span><span>(</span><span>state</span><span>, </span><span>action</span><span>) {</span></span>
+<span><span>  switch</span><span> (action.type) {</span></span>
+<span><span>    case</span><span> "increment"</span><span>: {</span></span>
+<span><span>      return</span><span> { count: state.count </span><span>+</span><span> 1</span><span> };</span></span>
+<span><span>    }</span></span>
+<span><span>    case</span><span> "decrement"</span><span>: {</span></span>
+<span><span>      return</span><span> { count: state.count </span><span>-</span><span> 1</span><span> };</span></span>
+<span><span>    }</span></span>
+<span><span>    default</span><span>: {</span></span>
+<span><span>      throw</span><span> new</span><span> Error</span><span>(</span><span>`Unhandled action type: ${</span><span>action</span><span>.</span><span>type</span><span>}`</span><span>);</span></span>
+<span><span>    }</span></span>
+<span><span>  }</span></span>
+<span><span>}</span></span></code></pre>
+<p>We can describe the user interactions that implement the possible state transformations:</p>
+<pre><code><span><span>function</span><span> increment</span><span>() {</span></span>
+<span><span>  dispatch</span><span>({ type: </span><span>"increment"</span><span> });</span></span>
+<span><span>}</span></span></code></pre>
+<h2 id="beyond-javascript">Beyond JavaScript</h2>
+<p>Along my learning journey, I've been able to see how libraries like SwiftUI and Flutter work. In my opinion, they fit well with the React "model."</p>
+<p>It's clear that, regardless of what new libraries or technologies appear, many of them retain the same essence I discovered in React.</p>
+<p>Finally, it's important to mention that the points described here aren't a new invention by the React team. As I've mentioned at several points, these are the essence of programming, and seeing them implemented in what I consider an elegant way is what always motivates me to keep exploring React as a technology.</p>
+<hr>
+<p>Some external links I use for inspiration and reference:</p>
+<ul>
+<li><a href="https://github.com/reactjs/react-basic">reactjs/react-basic</a></li>
+<li><a href="https://rauchg.com/2015/pure-ui">Pure UI from Guillermo Rauch</a></li>
+<li><a href="https://developer.apple.com/xcode/swiftui/">SwiftUI</a></li>
+<li><a href="https://developer.android.com/jetpack/compose">Jetpack Compose</a></li>
+<li><a href="https://flutter.dev/">Flutter</a></li>
+<li><a href="https://xstate.js.org/">XState</a></li>
+</ul></div></div></div></article></main><aside class="site-sidebar" aria-label="About Jerome and other links"><section class="aero-panel profile-panel"><h2 class="panel-heading">My profile</h2><div class="profile-content"><div class="profile-orb" aria-hidden="true">JO</div><a class="aero-button" href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/">View LinkedIn</a></div></section><section class="aero-panel"><h2 class="panel-heading">Explore</h2><ul class="sidebar-links"><li><a href="/en">Home<img src="/images/aero/oxygen/go-home.png" alt="" width="24" height="24"></a></li><li><a href="/en/blog">All articles</a></li><li><a href="https://github.com/jerolan">GitHub</a></li><li><a href="https://twitter.com/sediceyerom">Twitter</a></li></ul></section><section class="aero-panel panel-green"><h2 class="panel-heading">Hobbies and communities</h2><ul class="sidebar-links"><li><a href="https://www.facebook.com/javascriptmerida/">JavaScript Merida<img src="/images/aero/oxygen/applications-internet.png" alt="" width="24" height="24"></a></li><li><a href="https://www.awayfromjs.dev/">Away from JavaScript</a></li><li><a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a></li></ul></section><section class="aero-panel"><h2 class="panel-heading">Elsewhere</h2><ul class="sidebar-links"><li><a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">React In Theory</a></li><li><a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">Trabajando con Monorepos (Spanish)</a></li></ul></section></aside></div><footer class="site-footer"><div class="footer-top"><p>Jerome Olvera · Personal site</p><a href="#top">Back to top</a></div><p class="resource-credit">Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>. Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.<a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.</p></footer></div></body></html>

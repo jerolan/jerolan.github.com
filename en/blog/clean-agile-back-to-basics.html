@@ -1,0 +1,110 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="follow, index"><meta name="theme-color" content="#0875b0"><script>(() => {
+  const key = "dark-mode-enabled";
+  const root = document.documentElement;
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  const readPreference = () => {
+    try {
+      const saved = window.localStorage.getItem(key);
+      return saved === "true" ? "dark" : saved === "false" ? "light" : "system";
+    } catch {
+      return root.dataset.themePreference || "system";
+    }
+  };
+
+  let toggle;
+  function apply(preference) {
+    const dark = preference === "dark" || (preference === "system" && media.matches);
+    root.classList.toggle("dark", dark);
+    root.dataset.themePreference = preference;
+    themeColor.content = dark ? "#091725" : "#0875b0";
+
+    if (toggle) {
+      const label = dark ? toggle.dataset.lightLabel : toggle.dataset.darkLabel;
+      const action = `${toggle.dataset.themeAction} ${label}`;
+      toggle.setAttribute("aria-pressed", String(dark));
+      toggle.setAttribute("aria-label", action);
+      toggle.title = action;
+      toggle.querySelector(".theme-toggle-label").textContent = label;
+    }
+  }
+
+  const sync = () => apply(readPreference());
+  sync();
+
+  document.addEventListener("DOMContentLoaded", () => {
+    toggle = document.querySelector(".theme-toggle");
+    sync();
+
+    toggle.addEventListener("click", () => {
+      const dark = !root.classList.contains("dark");
+      apply(dark ? "dark" : "light");
+      try {
+        window.localStorage.setItem(key, String(dark));
+      } catch {
+        // The theme still works for this page when storage is unavailable.
+      }
+    });
+
+    media.addEventListener("change", () => {
+      if (root.dataset.themePreference === "system") sync();
+    });
+    window.addEventListener("storage", (event) => {
+      if (event.key === key || event.key === null) sync();
+    });
+  });
+})();
+</script><title>Clean Agile and getting back to basics | Jerome Olvera</title><meta name="description" content="As I dug into Agile principles, I began to see where teams like mine go wrong when we try to adopt them."><link rel="canonical" href="https://jerolan.github.io/en/blog/clean-agile-back-to-basics"><link rel="alternate" hreflang="es" href="https://jerolan.github.io/blog/clean-agile"><link rel="alternate" hreflang="en" href="https://jerolan.github.io/en/blog/clean-agile-back-to-basics"><meta property="og:site_name" content="Jerome Olvera"><meta property="og:description" content="As I dug into Agile principles, I began to see where teams like mine go wrong when we try to adopt them."><meta property="og:image" content="https://jerolan.github.io/images/clean-agile.jpg"><meta name="twitter:title" content="Clean Agile and getting back to basics"><meta name="twitter:description" content="As I dug into Agile principles, I began to see where teams like mine go wrong when we try to adopt them."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@sediceyerom"><script async src="https://www.googletagmanager.com/gtag/js?id=398760427"></script><script>(function(){const analyticsId = "398760427";
+
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { window.dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", analyticsId, { page_path: window.location.pathname });
+        })();</script><link rel="stylesheet" href="/_astro/Site.BxBowdzw.css"><style>.markdown{color:#244b60;overflow-wrap:anywhere;font-size:1.125rem;line-height:1.65}.markdown>:first-child{margin-top:0}.markdown>:last-child{margin-bottom:0}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.75rem 0}.markdown ul,.markdown ol{padding-left:1.75rem}.markdown ul{list-style:outside}.markdown ol{list-style:decimal}.markdown li+li{margin-top:.5rem}.markdown blockquote{background:#eef7fa;border-left:.25rem solid #74b9d2;padding:.75rem 1rem}.markdown blockquote>:first-child{margin-top:0}.markdown blockquote>:last-child{margin-bottom:0}.markdown h2,.markdown h3,.markdown h4{color:#174f70;overflow-wrap:anywhere;margin:2.75rem 0 1rem;font-weight:700;line-height:1.25}.markdown h2{font-size:clamp(1.5rem,4vw,2rem)}.markdown h3{font-size:clamp(1.25rem,3vw,1.5rem)}.markdown h4{font-size:1.125rem}.markdown a{color:#006da7;text-underline-offset:.15em;text-decoration:underline .08em}.markdown a:hover{color:#004d79}.markdown a:focus-visible{outline-offset:3px;border-radius:.125rem;outline:2px solid #006da7}.markdown pre{color:#194c68;-moz-tab-size:2;-o-tab-size:2;tab-size:2;white-space:pre;-webkit-overflow-scrolling:touch;background:#edf5f8;border-radius:.25rem;max-width:100%;padding:1.25rem;overflow:auto}.markdown pre code{font-family:Aero Mono,Consolas,monospace;font-size:.9em}.markdown :not(pre)>code{color:#194c68;overflow-wrap:anywhere;background:#edf5f8;border-radius:.2rem;padding:.1em .3em}.markdown img{max-width:100%;height:auto;margin:2rem auto;display:block}.markdown table{border-collapse:collapse;-webkit-overflow-scrolling:touch;width:100%;max-width:100%;margin:2rem 0;display:block;overflow-x:auto}.markdown th,.markdown td{text-align:left;vertical-align:top;border:1px solid #c3dce7;padding:.65rem .85rem}.markdown th{color:#174f70;background:#edf7fa;font-weight:700}.markdown tbody tr:nth-child(2n){background:#f5fafc}@media (width<=640px){.markdown{font-size:1rem;line-height:1.65}.markdown p,.markdown ul,.markdown ol,.markdown blockquote{margin:1.5rem 0}.markdown pre{padding:1rem}.markdown th,.markdown td{padding:.5rem .65rem}}html.dark .markdown{color:#d9e8f1}html.dark .markdown blockquote{color:#d9e8f1;background:#172f42;border-left-color:#4fb6cc}html.dark .markdown h2,html.dark .markdown h3,html.dark .markdown h4{color:#a8e7f5}html.dark .markdown a{color:#81d9f5}html.dark .markdown a:hover{color:#c2f0ff}html.dark .markdown a:focus-visible{outline-color:#9ceeff;box-shadow:0 0 0 2px #112638}html.dark .markdown pre,html.dark .markdown :not(pre)>code{color:#d3edf5;background:#091a29}html.dark .markdown th,html.dark .markdown td{border-color:#35576b}html.dark .markdown th{color:#edfbff;background:linear-gradient(#2d6d81,#1d4c62 50%,#15394d 52%,#286176)}html.dark .markdown tbody tr:nth-child(2n){background:#172e40}
+</style></head><body id="top"><a href="#contenido" class="skip-link">Skip to content</a><div class="site-frame"><header class="site-header"><div class="header-glass"><div class="site-identity"><a href="/en" class="site-name">Jerome Olvera</a><p class="site-role">Software Engineer</p></div><button type="button" class="theme-toggle" aria-label="Switch to Dark Aero" aria-pressed="false" title="Switch to Dark Aero" data-light-label="Light Aero" data-dark-label="Dark Aero" data-theme-action="Switch to" data-astro-cid-l6lhmie6><svg class="theme-toggle-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-astro-cid-l6lhmie6><g class="theme-sun" data-astro-cid-l6lhmie6><circle cx="12" cy="12" r="4" data-astro-cid-l6lhmie6></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" data-astro-cid-l6lhmie6></path></g><path class="theme-moon" d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5 8.6 8.6 0 1 0 20.5 14.2Z" data-astro-cid-l6lhmie6></path></svg><span class="theme-toggle-label" data-astro-cid-l6lhmie6>Dark Aero</span></button></div><nav class="site-navigation" aria-label="Main navigation"><a href="/en">Home</a><a href="/en/blog" aria-current="page">Articles</a><a href="https://github.com/jerolan" class="desktop-nav-link">GitHub</a><a href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/" class="desktop-nav-link">LinkedIn</a><a href="https://twitter.com/sediceyerom" class="desktop-nav-link">Twitter</a><a href="/blog/clean-agile" lang="es" hreflang="es">Español</a></nav></header><div class="site-layout"><main id="contenido" class="page-content" tabindex="-1"><nav class="article-breadcrumb" aria-label="Breadcrumb"><ol><li><a href="/en">Home</a></li><li aria-hidden="true">/</li><li><a href="/en/blog">Articles</a></li><li aria-hidden="true">/</li><li aria-current="page">Clean Agile and getting back to basics</li></ol></nav><article class="aero-panel article-panel"><div class="panel-heading">Article</div><div class="article-panel-body"><h1 class="article-heading">Clean Agile and getting back to basics</h1><p class="article-meta"><span>Jerome Olvera</span><span aria-hidden="true">·</span><time datetime="2021-07-17">Jul 17, 2021</time></p><div class="article-content"><figure class="article-cover"><div class="relative aspect-video w-full overflow-hidden"><img src="/images/clean-agile.jpg" alt="Three men using laptops watch a man beside a whiteboard – Free Business Image on Unsplash by @austindistel" loading="lazy" decoding="async" class="object-contain object-center" style="position:absolute;inset:0;width:100%;height:100%"></div><figcaption>Three men using laptops watch a man beside a whiteboard – Free Business Image on Unsplash by @austindistel</figcaption></figure><div class="markdown"><p>When I started in development, <em>Agile</em> was a big topic among developers. The first teams I encountered that embraced the startup mindset promoted methods like <em>Scrum</em>, and people talked a lot about the “Agile Manifesto.”</p>
+<p>Like any good developer just starting out, I jumped on the bandwagon and tried to follow techniques implemented by more experienced developers and teams. I did not understand many things, but that is how we all begin.</p>
+<p>As time passed and I gained experience, I began asking why we made certain decisions or adopted those techniques. At the same time, I heard more of my colleagues questioning the tools used in <em>Scrum</em>.</p>
+<h2 id="a-brand-new-project"><em>A brand new project</em></h2>
+<p>These doubts had been growing over the previous few years, and they finally came to a head when I joined a new team. I could see that its “Agile transformation” was in an early-to-middle stage. You can tell when roles such as <em>Product Owner</em> and <em>Scrum Master</em> start to be defined according to the method being applied, and ceremonies such as the <em>Daily Scrum</em> and <em>Sprint Planning</em> are in place. Yet some team members still resist change and feel that planning, testing, integration, and other stages do not quite fit into their development process. It also feels as though, with the transformation of roles, decision-making becomes diluted and communication between teams gets choked off.</p>
+<p>It was not the first time I had noticed that effect on teams. Nor was it the first time I had joined a team that “did <em>Agile</em>” through <em>Scrum</em> but did not share Agile principles and values during onboarding, leaving it implicit that the method was used to manage projects.</p>
+<p>Honestly, I accepted it that way too. When I was part of a team, choosing a project management technique seemed like picking an item off a supermarket shelf.</p>
+<ul>
+<li><strong>Mike</strong>: <em>“Okay, for the backend we'll go with Node.js.”</em></li>
+<li><strong>Luis</strong>: <em>“And for the front end we can use React. I want to try this new library for managing state.”</em></li>
+<li><strong>Mike</strong>: <em>“Sure, and we'll get Jira and do Scrum. We'll have the dailies and so on.”</em></li>
+</ul>
+<p>There was not much questioning, just a decision about a set of tools and that was it.</p>
+<h2 id="when-problems-begin">When problems begin</h2>
+<p>As projects that start this way move forward, the shortcomings of the original decisions begin to show. They may not be a huge problem. There is always flexibility to take a new path and experiment with new tools. The problem arises when people start blaming methods or techniques for being ineffective for the team or project without considering that the mistakes may come from not having the basics.</p>
+<ul>
+<li><strong>Mike</strong>: <em>“I don't think Scrum is very good. I think we should change.”</em></li>
+<li><strong>Luis</strong>: <em>“Right, I don't like it either. I heard Kanban is simpler and more modern. We can try it.”</em></li>
+<li><strong>Mike</strong>: <em>“Sounds good. I don't want to have dailies either. We already have too many meetings.”</em></li>
+</ul>
+<p>Eventually, the problem will repeat itself, and another method or technique will emerge to replace that feeling of friction the team has started to experience.</p>
+<h2 id="back-to-the-basics">Back to the basics</h2>
+<p>When I began to recognize these symptoms on this last team, I decided I had to stop. I was not willing to go through the same experience yet again. For things to change, I had to change. I needed to learn more about “What is <em>Agile</em>?” and “What is <em>Scrum</em>?”</p>
+<p>Agile was created by a group of programmers who asked themselves how to manage a software project. They identified problems with the techniques and tools they had at the time and questioned their effectiveness. Instead of immediately picking a new tool as an alternative, they had to identify the concrete problems involved in managing a software project.</p>
+<p>The ever-dreaded <em>Waterfall</em> was the default way to manage projects, and not just software projects. This tool is a direct descendant of industrial engineering and the theory of <em>Scientific Management</em>, developed to manage projects through scientific analysis. Many techniques used in this method involve standardizing tools, determining costs, time and motion, and so on. As a project management tool, it was undoubtedly a masterpiece, supported by a field that had been developing for much longer than software.</p>
+<p>What went wrong with <em>Waterfall</em>? One important reason I learned from authors such as Robert Martin and Martin Fowler is that manufacturing projects are large, costly, and well-defined, whereas software projects are not, at least none that I have worked on or heard about.</p>
+<p>Why <em>Agile</em>, then? The famous manifesto preached in <em>Agile</em> does contain the key, and its authors thought so when they arrived at the idea. Software projects tend to change. Their requirements are rarely well-defined or unchanging, and estimates and control of timelines can vary.</p>
+<p><em>Agile</em> does not propose a tool to make software projects successful. It proposes a set of principles that, if followed well, make a software project's success very likely. They require constant collaboration among everyone on the team, timely communication of risks and impediments, continuous validation of project needs with the user or customer, and a willingness to welcome changes whenever they can add value to the product.</p>
+<h2 id="in-practice">In practice</h2>
+<p>Mapping <em>Agile</em> values onto a project is difficult and takes experience. When I read the manifesto as a beginner, I could not understand why it worked. I could only read a series of words that sounded good. Understanding <em>Agile</em> takes a lot of repetition and discipline. For those who have already mastered it, it takes mentorship.</p>
+<p>I have seen these principles shine in teams without their being aware of it.</p>
+<ul>
+<li>Whenever I tried to solve a problem and approached another developer to share ideas, and we arrived at a solution.</li>
+<li>When we needed sessions with teams from different areas, sometimes nontechnical ones, to define requirements.</li>
+<li>When the entire development team shared the same goal as customers or the business team, enabling them to take <em>ownership</em>.</li>
+<li>When individual opinions were taken into account for improvement.</li>
+<li>When the development team had to play different roles despite specializing in, for example, backend development, and had to collaborate with mobile, front-end, and other development teams.</li>
+</ul>
+<p><em>Agile</em> does not need a framework to work. A team can simply be “agile,” period. Methods and frameworks give the principles vehicles for better application. For example, <em>Scrum</em> has the <em>Daily Scrum</em>. What happens in this meeting? Progress and, more importantly, risks are communicated so a timely decision can be made to mitigate them.</p>
+<p>Sprint Planning is another good example. If we remember that software projects tend to change, planning is the right place to consider whether the current path is best and to rethink priorities. It also helps the development team define the activities that need to be done. A big mistake is to take a large feature and tackle it in “parts” across different Sprints. Remember that the output of each Sprint must be functional. It is better to define activities that can work independently as units and be composed into a complete solution over successive Sprints.</p>
+<p>I also think that framing tasks as described in the last paragraph can be abstract and difficult to achieve. Again, it can be mastered only through practice, lots of collaboration, and communication.</p>
+<h2 id="in-conclusion">In conclusion</h2>
+<p><em>Scrum</em>, <em>Kanban</em>, or whatever comes tomorrow will have something in common: the same <em>Agile</em> principles. The first thing I have seen fail in Agile organizations is precisely those principles. We need to stop focusing on the tool and consider why these principles are valuable.</p>
+<p><em>Agile</em> and <em>Scrum</em> are very simple. <em>Agile</em> is written on one <a href="https://agilemanifesto.org/">page</a> of 13 paragraphs, and <a href="https://scrumguides.org/scrum-guide.html">the Scrum Guide</a> has at most eight main elements. Both are designed to avoid creating overhead for the people who implement them. Mastering the principles and applying them correctly is difficult.</p>
+<p>The best thing we can do as individuals is collaborate to make <em>Agile</em> work on our teams. We do not need to take a gatekeeping stance and preach that everyone must memorize the principles before lifting a finger on the project. It is a process of push and pull, repeating again and again, exploring and collaborating.</p>
+<p>Finally, remember that neither <em>Agile</em> nor <em>Scrum</em> was born in a certification course, and that any document issued by a certifying organization does not guarantee that the principles will be applied correctly. <em>Agile</em> was born from a group of developers who wanted to make things work.</p></div></div></div></article></main><aside class="site-sidebar" aria-label="About Jerome and other links"><section class="aero-panel profile-panel"><h2 class="panel-heading">My profile</h2><div class="profile-content"><div class="profile-orb" aria-hidden="true">JO</div><a class="aero-button" href="https://www.linkedin.com/in/jerome-olvera-a0073ab5/">View LinkedIn</a></div></section><section class="aero-panel"><h2 class="panel-heading">Explore</h2><ul class="sidebar-links"><li><a href="/en">Home<img src="/images/aero/oxygen/go-home.png" alt="" width="24" height="24"></a></li><li><a href="/en/blog">All articles</a></li><li><a href="https://github.com/jerolan">GitHub</a></li><li><a href="https://twitter.com/sediceyerom">Twitter</a></li></ul></section><section class="aero-panel panel-green"><h2 class="panel-heading">Hobbies and communities</h2><ul class="sidebar-links"><li><a href="https://www.facebook.com/javascriptmerida/">JavaScript Merida<img src="/images/aero/oxygen/applications-internet.png" alt="" width="24" height="24"></a></li><li><a href="https://www.awayfromjs.dev/">Away from JavaScript</a></li><li><a href="https://www.instagram.com/redactado.cafe/">Redactado Café</a></li></ul></section><section class="aero-panel"><h2 class="panel-heading">Elsewhere</h2><ul class="sidebar-links"><li><a href="https://medium.com/yellowme/react-in-theory-70379c23fbfc">React In Theory</a></li><li><a href="https://medium.com/tauon/trabajando-con-monorepos-cf941c7d57dc">Trabajando con Monorepos (Spanish)</a></li></ul></section></aside></div><footer class="site-footer"><div class="footer-top"><p>Jerome Olvera · Personal site</p><a href="#top">Back to top</a></div><p class="resource-credit">Aesthetic and resources from <a href="https://frutigeraeroarchive.org/">Frutiger Aero Archive</a>. Icons by <a href="https://github.com/KDE/oxygen-icons">Oxygen / KDE</a>.<a href="/creditos" hreflang="es">Credits and sources (Spanish)</a>.</p></footer></div></body></html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 955" width="480" height="955" role="img" aria-labelledby="title desc">
+<title id="title">Spec-driven agent workflow</title>
+<desc id="desc">Ideas become a committed task file, implementation and review. Detected drift returns to the task file; a completed task goes to the final commit and deletion of the disposable file.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#506b7c"/></marker></defs>
+<g fill="none" stroke="#506b7c" stroke-width="3" stroke-linejoin="round" marker-end="url(#arrow)">
+<path d="M 240 120 V 170"/>
+<path d="M 240 255 V 305"/>
+<path d="M 240 390 V 440"/>
+<path d="M 240 525 V 575"/>
+<path d="M 240 660 V 710"/>
+<path d="M 240 795 V 845"/>
+<path d="M 415 482 H 455 V 213 H 415"/>
+</g><g font-family="Arial, sans-serif" font-weight="600" text-anchor="middle">
+<rect x="65" y="35" width="350" height="85" rx="12" fill="#7435e5"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="71.5">Bounce ideas with task-builder</tspan><tspan x="240" y="97.5">and write the task file (Opus 4.6)</tspan></text>
+<rect x="65" y="170" width="350" height="85" rx="12" fill="#5c5ce8"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="206.5">Save and commit</tspan><tspan x="240" y="232.5">the TASK.md file</tspan></text>
+<rect x="65" y="305" width="350" height="85" rx="12" fill="#a05a00"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="341.5">Delegate implementation</tspan><tspan x="240" y="367.5">to Codex 5.3</tspan></text>
+<rect x="65" y="440" width="350" height="85" rx="12" fill="#3479e4"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="476.5">Audit whether the task is complete</tspan><tspan x="240" y="502.5">and free of drift (Opus 4.6)</tspan></text>
+<rect x="65" y="575" width="350" height="85" rx="12" fill="#3479e4"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="611.5">Make final commit</tspan><tspan x="240" y="637.5">with implemented changes</tspan></text>
+<rect x="65" y="710" width="350" height="85" rx="12" fill="#c92577"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="746.5">Delete TASK.md</tspan><tspan x="240" y="772.5">(it is disposable)</tspan></text>
+<rect x="130" y="845" width="220" height="70" rx="12" fill="#007e59"/>
+<text fill="#fff" font-size="19"><tspan x="240" y="887">Done</tspan></text>
+<rect x="320.5" y="396" width="125" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+<text x="383" y="417" font-size="16" fill="#17364a">Drift detected</text>
+<rect x="175" y="537" width="130" height="30" rx="5" fill="#f6fbfd" stroke="#506b7c"/>
+<text x="240" y="558" font-size="16" fill="#17364a">Task complete</text>
+</g></svg>
